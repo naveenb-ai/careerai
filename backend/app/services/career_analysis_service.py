@@ -302,7 +302,7 @@ def analyse_career(resume_text: str) -> dict[str, Any]:
     try:
         client = Groq(api_key=api_key)
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",   # stronger model for structured reasoning
+            model=getattr(settings, "CAREER_ANALYSIS_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
             messages=[
                 {"role": "system", "content": _SYSTEM_PROMPT},
                 {"role": "user",   "content": user_message},

@@ -1,0 +1,472 @@
+{
+  "meta": {
+    "generated_by": "scripts/label_recommendations.py",
+    "candidates_file": "D:\\PROJECTS\\ai-internship-system\\backend\\data\\recommendation_evaluation_candidates.json",
+    "labeled_at": "2026-09-21T08:34:52.807097Z",
+    "relevance_definition": "human_relevance=1 means a human reviewer judged this internship RELEVANT to the user based on the user's listed skills and the internship's required skills. 0 means not relevant.",
+    "note": "This is a human-judged ground truth. It may be used as input to evaluate_recommendation_performance.py after converting to the required format (see recommendation_ground_truth_schema.md)."
+  },
+  "users": [
+    {
+      "user_id": 1,
+      "user_skills": [],
+      "labeled_recommendations": [
+        {
+          "rank": 1,
+          "internship_id": 498,
+          "title": "Recruitment & Talent Acquisition - Other",
+          "company": "Skillentrix Technologies",
+          "human_relevance": 0
+        },
+        {
+          "rank": 5,
+          "internship_id": 450,
+          "title": "College Representative Internship",
+          "company": "Skill Orbit",
+          "human_relevance": 0
+        },
+        {
+          "rank": 6,
+          "internship_id": 596,
+          "title": "Marketing Internship",
+          "company": "Skill Vedanth Pvt Ltd",
+          "human_relevance": 1
+        },
+        {
+          "rank": 7,
+          "internship_id": 300,
+          "title": "Talent Acquisition Executive Internship",
+          "company": "ACA Technologies",
+          "human_relevance": 0
+        },
+        {
+          "rank": 8,
+          "internship_id": 417,
+          "title": "Machine Learning",
+          "company": "Interview Ghost",
+          "human_relevance": 1
+        },
+        {
+          "rank": 10,
+          "internship_id": 402,
+          "title": "AI Graphic Designer",
+          "company": "Axe Consultancy And Security Services LLC",
+          "human_relevance": 1
+        }
+      ]
+    },
+    {
+      "user_id": 4,
+      "user_skills": [
+        "docker",
+        "fastapi",
+        "git",
+        "javascript",
+        "nlp",
+        "postgresql",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql"
+      ],
+      "labeled_recommendations": [
+        {
+          "rank": 1,
+          "internship_id": 434,
+          "title": "Software Development",
+          "company": "Digital Heroes",
+          "human_relevance": 1
+        },
+        {
+          "rank": 2,
+          "internship_id": 519,
+          "title": "Python Development",
+          "company": "Amrata",
+          "human_relevance": 1
+        },
+        {
+          "rank": 3,
+          "internship_id": 50,
+          "title": "Python Data Analyst",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 4,
+          "internship_id": 396,
+          "title": "AR Developer",
+          "company": "Pixrity Private Limited",
+          "human_relevance": 1
+        },
+        {
+          "rank": 5,
+          "internship_id": 27,
+          "title": "Software Engineer Intern - Cisco Women Internship Program",
+          "company": "Cisco",
+          "human_relevance": 1
+        },
+        {
+          "rank": 6,
+          "internship_id": 148,
+          "title": "Python Software Engineer (Backend)",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 7,
+          "internship_id": 51,
+          "title": "Risk and Finance Data Analyst-2 (Python)",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 8,
+          "internship_id": 239,
+          "title": "Software Development Internship",
+          "company": "Itransition",
+          "human_relevance": 1
+        },
+        {
+          "rank": 9,
+          "internship_id": 149,
+          "title": "Python Developer - Generative AI",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 10,
+          "internship_id": 99,
+          "title": "Python Developer Intern",
+          "company": "CargoFL",
+          "human_relevance": 1
+        }
+      ]
+    },
+    {
+      "user_id": 5,
+      "user_skills": [
+        "docker",
+        "fastapi",
+        "git",
+        "javascript",
+        "nlp",
+        "postgresql",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql"
+      ],
+      "labeled_recommendations": [
+        {
+          "rank": 1,
+          "internship_id": 434,
+          "title": "Software Development",
+          "company": "Digital Heroes",
+          "human_relevance": 1
+        },
+        {
+          "rank": 2,
+          "internship_id": 519,
+          "title": "Python Development",
+          "company": "Amrata",
+          "human_relevance": 1
+        },
+        {
+          "rank": 3,
+          "internship_id": 50,
+          "title": "Python Data Analyst",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 4,
+          "internship_id": 396,
+          "title": "AR Developer",
+          "company": "Pixrity Private Limited",
+          "human_relevance": 1
+        },
+        {
+          "rank": 5,
+          "internship_id": 27,
+          "title": "Software Engineer Intern - Cisco Women Internship Program",
+          "company": "Cisco",
+          "human_relevance": 1
+        },
+        {
+          "rank": 6,
+          "internship_id": 148,
+          "title": "Python Software Engineer (Backend)",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 7,
+          "internship_id": 51,
+          "title": "Risk and Finance Data Analyst-2 (Python)",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 8,
+          "internship_id": 239,
+          "title": "Software Development Internship",
+          "company": "Itransition",
+          "human_relevance": 1
+        },
+        {
+          "rank": 9,
+          "internship_id": 149,
+          "title": "Python Developer - Generative AI",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 10,
+          "internship_id": 99,
+          "title": "Python Developer Intern",
+          "company": "CargoFL",
+          "human_relevance": 1
+        }
+      ]
+    },
+    {
+      "user_id": 3,
+      "user_skills": [
+        "python"
+      ],
+      "labeled_recommendations": [
+        {
+          "rank": 1,
+          "internship_id": 519,
+          "title": "Python Development",
+          "company": "Amrata",
+          "human_relevance": 1
+        },
+        {
+          "rank": 2,
+          "internship_id": 27,
+          "title": "Software Engineer Intern - Cisco Women Internship Program",
+          "company": "Cisco",
+          "human_relevance": 1
+        },
+        {
+          "rank": 3,
+          "internship_id": 148,
+          "title": "Python Software Engineer (Backend)",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 4,
+          "internship_id": 51,
+          "title": "Risk and Finance Data Analyst-2 (Python)",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 5,
+          "internship_id": 149,
+          "title": "Python Developer - Generative AI",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 6,
+          "internship_id": 99,
+          "title": "Python Developer Intern",
+          "company": "CargoFL",
+          "human_relevance": 1
+        },
+        {
+          "rank": 7,
+          "internship_id": 50,
+          "title": "Python Data Analyst",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 8,
+          "internship_id": 170,
+          "title": "Junior Backend Python Developer",
+          "company": "Digitap.ai",
+          "human_relevance": 1
+        },
+        {
+          "rank": 10,
+          "internship_id": 434,
+          "title": "Software Development",
+          "company": "Digital Heroes",
+          "human_relevance": 1
+        }
+      ]
+    },
+    {
+      "user_id": 9,
+      "user_skills": [],
+      "labeled_recommendations": [
+        {
+          "rank": 1,
+          "internship_id": 426,
+          "title": "Python Development",
+          "company": "Qubixo",
+          "human_relevance": 1
+        },
+        {
+          "rank": 2,
+          "internship_id": 439,
+          "title": "Python Development",
+          "company": "Sankar Group",
+          "human_relevance": 1
+        },
+        {
+          "rank": 3,
+          "internship_id": 420,
+          "title": "Python Development",
+          "company": "TSTEPS PRIVATE LIMITED",
+          "human_relevance": 1
+        },
+        {
+          "rank": 4,
+          "internship_id": 610,
+          "title": "Python Development",
+          "company": "CloudZapier",
+          "human_relevance": 1
+        },
+        {
+          "rank": 5,
+          "internship_id": 440,
+          "title": "Python Development",
+          "company": "Dealzup",
+          "human_relevance": 1
+        },
+        {
+          "rank": 6,
+          "internship_id": 512,
+          "title": "Python Development",
+          "company": "She Can Foundation",
+          "human_relevance": 1
+        },
+        {
+          "rank": 7,
+          "internship_id": 519,
+          "title": "Python Development",
+          "company": "Amrata",
+          "human_relevance": 1
+        },
+        {
+          "rank": 8,
+          "internship_id": 516,
+          "title": "Python Development",
+          "company": "NayePankh Foundation",
+          "human_relevance": 1
+        },
+        {
+          "rank": 9,
+          "internship_id": 367,
+          "title": "Python Development",
+          "company": "Basti Ki Pathshala Foundation",
+          "human_relevance": 1
+        },
+        {
+          "rank": 10,
+          "internship_id": 432,
+          "title": "Backend Development",
+          "company": "She Can Foundation",
+          "human_relevance": 1
+        }
+      ]
+    },
+    {
+      "user_id": 2,
+      "user_skills": [
+        "aws",
+        "azure",
+        "django",
+        "docker",
+        "fastapi",
+        "gcp",
+        "go",
+        "java",
+        "kubernetes",
+        "mongodb",
+        "postgresql",
+        "python",
+        "redis",
+        "rust",
+        "sql"
+      ],
+      "labeled_recommendations": [
+        {
+          "rank": 1,
+          "internship_id": 99,
+          "title": "Python Developer Intern",
+          "company": "CargoFL",
+          "human_relevance": 1
+        },
+        {
+          "rank": 2,
+          "internship_id": 27,
+          "title": "Software Engineer Intern - Cisco Women Internship Program",
+          "company": "Cisco",
+          "human_relevance": 1
+        },
+        {
+          "rank": 3,
+          "internship_id": 375,
+          "title": "AWS Engineer",
+          "company": "Vimix Technologies LLP",
+          "human_relevance": 0
+        },
+        {
+          "rank": 4,
+          "internship_id": 50,
+          "title": "Python Data Analyst",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 5,
+          "internship_id": 149,
+          "title": "Python Developer - Generative AI",
+          "company": "Company",
+          "human_relevance": 1
+        },
+        {
+          "rank": 6,
+          "internship_id": 519,
+          "title": "Python Development",
+          "company": "Amrata",
+          "human_relevance": 1
+        },
+        {
+          "rank": 7,
+          "internship_id": 87,
+          "title": "Python Django Developer Intern",
+          "company": "Aventus Informatics",
+          "human_relevance": 1
+        },
+        {
+          "rank": 8,
+          "internship_id": 170,
+          "title": "Junior Backend Python Developer",
+          "company": "Digitap.ai",
+          "human_relevance": 1
+        },
+        {
+          "rank": 9,
+          "internship_id": 617,
+          "title": "Information Technology",
+          "company": "Unessa Foundation",
+          "human_relevance": 0
+        },
+        {
+          "rank": 10,
+          "internship_id": 196,
+          "title": "Java Backend Developer Intern",
+          "company": "SkilloVilla",
+          "human_relevance": 0
+        }
+      ]
+    }
+  ]
+}

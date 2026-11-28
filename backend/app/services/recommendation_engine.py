@@ -8,13 +8,20 @@ from sqlalchemy.orm import Session
 
 from app.models.application import Application
 from app.models.experience import Experience
+from app.models.interaction_event import InteractionEvent
 from app.models.internship import Internship
 from app.models.internship_skill import InternshipSkill
 from app.models.project import Project
 from app.models.recommendation import Recommendation
 from app.models.resume import Resume
 from app.models.skill import Skill
+from app.services.behavior_service import (
+    build_behavior_vector,
+    combine_user_vector,
+    vector_to_pgvector_literal,
+)
 from app.services.embedding_manager import EmbeddingManager
+from app.services.event_logger import EVENT_JOB_DISMISSED
 
 logger = logging.getLogger(__name__)
 
@@ -47,7 +54,9 @@ class InternshipRecommendation:
     missing_skills: List[str]
     match_label: str
     # Composite score (semantic/domain/behavior richness) used ONLY for ranking.
-    # Never displayed — match_percentage is the honest weighted-coverage number.
+    # Included in the API response so the frontend can attach it as score_at_time
+    # in interaction events (Phase 4.1 exposure context). Never used as the
+    # displayed match score — match_percentage is the honest weighted-coverage number.
     ranking_score: float = 0.0
 
 
@@ -81,8 +90,12 @@ class EmbeddingCache:
         return self._store[key]
 
     def get_many(self, texts: List[str]) -> List[List[float]]:
-        """Batch-fetch embeddings, computing only the ones not yet cached."""
-        return [self.get(t) for t in texts if t]
+        """Batch-fetch embeddings, computing only the ones not yet cached.
+
+        IMPORTANT: Preserves input/output alignment. Empty strings get empty vectors.
+        The caller can rely on len(output) == len(input) for correct zip() alignment.
+        """
+        return [self.get(t) if t else [] for t in texts]
 
 
 # ---------------------------------------------------------------------------
@@ -844,6 +857,19 @@ def _compute_behavior_boost(
 # RecommendationEngine — the orchestrator that wires all agents together
 # ---------------------------------------------------------------------------
 
+# Hard suppression: jobs the user dismissed never re-enter ANY candidate pool.
+# The subquery filters internship_id IS NOT NULL because NOT IN (NULL...) is
+# falsey in SQL and would silently drop every job.
+_DISMISSED_EXCLUSION = """
+    AND i.id NOT IN (
+        SELECT internship_id FROM interaction_events
+        WHERE user_id = :dismiss_uid
+          AND event_type = 'job_dismissed'
+          AND internship_id IS NOT NULL
+    )
+"""
+
+
 class RecommendationEngine:
     TOP_N = 20
 
@@ -852,6 +878,28 @@ class RecommendationEngine:
         self.scoring_agent   = MatchScoringAgent()
         self.job_agent       = JobAnalysisAgent()
 
+    def _build_hybrid_user_vector(
+        self, user_id: int, resume_embedding: Optional[List[float]]
+    ) -> Optional[List[float]]:
+        """
+        final = normalize(0.7 * resume + 0.3 * behavior).
+
+        Returns None when there is no behavior signal, so callers fall through to
+        the legacy resume-join queries — literally identical to pre-Phase-4.
+        (A resume with no embedding also yields None; the legacy query then
+        naturally returns no similarities, matching today's behavior.)
+        """
+        # resume_embedding may be a pgvector ndarray or list — normalize to a list
+        # first so the truthiness check below is well-defined.
+        resume_embedding = list(resume_embedding) if resume_embedding is not None else None
+        if not resume_embedding:
+            return None
+        behavior_vec = build_behavior_vector(self.db, user_id)
+        if behavior_vec is None:
+            return None
+        logger.info("behavior_vector.loaded user_id=%d", user_id)
+        return combine_user_vector(resume_embedding, behavior_vec)
+
     def get_recommendations(
         self, user_id: int, limit: int = 20
     ) -> List[InternshipRecommendation]:
@@ -859,6 +907,10 @@ class RecommendationEngine:
         if not resume:
             logger.info("recommendation_engine.no_resume user_id=%d", user_id)
             return []
+
+        # Phase 4: hybrid user vector = 0.7*resume + 0.3*behavior. None when the
+        # user has no behavior signal → legacy resume-only matching (no change).
+        hybrid = self._build_hybrid_user_vector(user_id, resume.embedding)
 
         user_profile = self._build_user_profile(user_id)
 
@@ -879,11 +931,11 @@ class RecommendationEngine:
                 user_id, behavior_profile.total_signals,
             )
 
-        internships = self._fetch_active_internships()
+        internships = self._fetch_active_internships(user_id)
 
         # PERF: fetch ALL embedding similarities in ONE query instead of 1-per-internship
         internship_ids = [i.id for i in internships]
-        similarity_map = self._fetch_embedding_similarities_batch(user_id, internship_ids)
+        similarity_map = self._fetch_embedding_similarities_batch(user_id, internship_ids, hybrid=hybrid)
 
         results: List[InternshipRecommendation] = []
 
@@ -955,6 +1007,10 @@ class RecommendationEngine:
         if not resume:
             return {"recommendations": 0}
 
+        # Phase 4: hybrid user vector (0.7*resume + 0.3*behavior). None when the
+        # user has no behavior signal → legacy resume-only matching (no change).
+        hybrid = self._build_hybrid_user_vector(user_id, resume.embedding)
+
         user_profile = self._build_user_profile(user_id)
         embedding_manager = self.scoring_agent.embedding_manager
         cache = EmbeddingCache(embedding_manager)
@@ -972,21 +1028,15 @@ class RecommendationEngine:
                 user_id, behavior_profile.total_signals,
             )
 
-        internships = self._fetch_top_internships_for_refresh(user_id)
-        self.db.query(Recommendation).filter(Recommendation.user_id == user_id).delete()
+        internships = self._fetch_top_internships_for_refresh(user_id, hybrid=hybrid)
 
-        # Batch fetch all similarities upfront
+        # Batch fetch all similarities upfront (pure reads — safe before the savepoint)
         internship_ids = [i.id for i in internships]
-        similarity_map = self._fetch_embedding_similarities_batch(user_id, internship_ids)
+        similarity_map = self._fetch_embedding_similarities_batch(user_id, internship_ids, hybrid=hybrid)
 
-        count = 0
-        # Collect high-match internships for job-alert notifications (generated after commit).
-        # Tuple: (internship_id, title, company, pct, matched_skills)
-        _high_match: list[tuple[int, str, str, float, list[str]]] = []
-        # Scored rows buffered so we can rank by composite before persisting.
-        # Tuple: (internship, display_pct, ranking_score, matched_skills, scored_dict)
+        # Score all internships in memory before touching the DB.
+        # This keeps the savepoint window as short as possible.
         _scored_rows: list = []
-
         for internship in internships:
             required_skills      = self._get_required_skills(internship)
             job_analysis         = self.job_agent.analyze(internship, required_skills)
@@ -1010,37 +1060,87 @@ class RecommendationEngine:
             matched     = scored["matched_skills"]
             _scored_rows.append((internship, pct, final_score, matched, scored))
 
-        # Rank by the composite tiebreaker, then persist — so ordering keeps its
-        # semantic/behavior nuance while the stored % stays honest coverage.
+        # Rank by composite tiebreaker before persisting.
         _scored_rows.sort(key=lambda t: t[2], reverse=True)
 
-        for internship, pct, _rank, matched, scored in _scored_rows:
-            self.db.add(
-                Recommendation(
-                    user_id=user_id,
-                    internship_id=internship.id,
-                    similarity_score=scored["signal_breakdown"]["semantic_similarity"],
-                    match_percentage=pct,
-                    # Persist the SAME semantic matched/missing the score was built from,
-                    # so read paths return them verbatim (no recompute, no drift).
-                    matched_skills=matched,
-                    missing_skills=scored["missing_skills"],
+        # ── Atomic rebuild via savepoint ────────────────────────────────────────
+        # Problem: the old code deleted first, then inserted — any exception
+        # between those two operations left the user with zero recommendations.
+        #
+        # Fix: wrap the delete+insert in a SAVEPOINT.  On any exception we roll
+        # back to the savepoint, which restores the old rows before we re-raise.
+        # The advisory lock acquired above still protects against concurrent calls.
+        #
+        # Why savepoint instead of "insert first, delete after"?
+        # The recommendations table has a UniqueConstraint(user_id, internship_id),
+        # so inserting new rows for the same internships while old ones still exist
+        # would immediately raise an IntegrityError.  A savepoint is the only
+        # correct way to get atomicity here.
+        count = 0
+        # Collect high-match internships for job-alert notifications (after commit).
+        # Tuple: (internship_id, title, company, pct, matched_skills)
+        _high_match: list[tuple[int, str, str, float, list[str]]] = []
+
+        savepoint = None
+        try:
+            savepoint = self.db.begin_nested()   # SAVEPOINT
+
+            self.db.query(Recommendation).filter(Recommendation.user_id == user_id).delete()
+
+            for internship, pct, _rank, matched, scored in _scored_rows:
+                self.db.add(
+                    Recommendation(
+                        user_id=user_id,
+                        internship_id=internship.id,
+                        similarity_score=scored["signal_breakdown"]["semantic_similarity"],
+                        match_percentage=pct,
+                        # Phase 4: persist the ordering key so the read path ranks by
+                        # the same composite+behavior score, not a re-sort by coverage.
+                        ranking_score=_rank,
+                        # Persist the SAME semantic matched/missing the score was built from,
+                        # so read paths return them verbatim (no recompute, no drift).
+                        matched_skills=matched,
+                        missing_skills=scored["missing_skills"],
+                    )
                 )
+                count += 1
+
+                # Collect jobs at or above the "Strong Match" threshold for alerts.
+                # STRONG_MATCH_THRESHOLD is on the same 0-100 coverage scale as pct.
+                if pct >= STRONG_MATCH_THRESHOLD:
+                    _high_match.append((
+                        internship.id,
+                        internship.title or "",
+                        internship.company or "",
+                        pct,
+                        matched,
+                    ))
+
+        except Exception:
+            # Roll back the nested transaction first so the DELETE and any partial
+            # INSERTs cannot replace the previously committed recommendation set.
+            if savepoint is not None:
+                savepoint.rollback()
+            # The advisory lock is transaction-scoped.  Roll back the outer
+            # transaction as well to release it and leave a reusable Session for
+            # callers such as the post-scrape refresh loop.
+            self.db.rollback()
+            logger.exception(
+                "refresh.rebuild_failed user_id=%d — rolled back to savepoint and "
+                "outer transaction; previous recommendations preserved",
+                user_id,
             )
-            count += 1
+            raise  # let the route handler turn this into a 500
 
-            # Collect jobs at or above the "Strong Match" threshold for job alerts.
-            # STRONG_MATCH_THRESHOLD is on the same 0-100 coverage scale as pct.
-            if pct >= STRONG_MATCH_THRESHOLD:
-                _high_match.append((
-                    internship.id,
-                    internship.title or "",
-                    internship.company or "",
-                    pct,
-                    matched,
-                ))
-
-        self.db.commit()
+        try:
+            self.db.commit()
+        except Exception:
+            # A failed outer commit did not establish a successful transaction.
+            # Clean up the Session/transaction state and re-raise without claiming
+            # that the new recommendation set was persisted.
+            self.db.rollback()
+            logger.exception("refresh.commit_failed user_id=%d", user_id)
+            raise
 
         # ── Generate job-alert notifications (best-effort, never fails the refresh) ──
         if _high_match:
@@ -1070,8 +1170,27 @@ class RecommendationEngine:
     # DB helpers
     # ------------------------------------------------------------------
 
-    def _fetch_active_internships(self) -> List[Internship]:
-        return self.db.query(Internship).filter(Internship.is_active == True).all()
+    def _fetch_active_internships(self, user_id: int) -> List[Internship]:
+        """
+        All active internships, minus any the user dismissed (hard filter, Phase 4).
+        Dismissed jobs are excluded from every candidate pool so they never re-enter
+        recommendations regardless of embedding similarity.
+        """
+        dismissed_ids = (
+            select(InteractionEvent.internship_id)
+            .where(
+                InteractionEvent.user_id == user_id,
+                InteractionEvent.event_type == EVENT_JOB_DISMISSED,
+                InteractionEvent.internship_id.isnot(None),
+            )
+            .scalar_subquery()
+        )
+        return (
+            self.db.query(Internship)
+            .filter(Internship.is_active == True)
+            .filter(~Internship.id.in_(dismissed_ids))
+            .all()
+        )
 
     def _get_required_skills(self, internship: Internship) -> List[str]:
         """Consolidate skills from InternshipSkill table + internship.required_skills field.
@@ -1158,7 +1277,8 @@ class RecommendationEngine:
         }
 
     def _fetch_embedding_similarities_batch(
-        self, user_id: int, internship_ids: List[int]
+        self, user_id: int, internship_ids: List[int],
+        hybrid: Optional[List[float]] = None,
     ) -> Dict[int, float]:
         """
         Fetch cosine similarities for ALL internships in ONE DB round-trip.
@@ -1169,6 +1289,10 @@ class RecommendationEngine:
         Uses string-interpolated IN clause because SQLAlchemy 1.x does not
         support passing a list to ANY(:param) in raw text queries.
         IDs are integers from the DB so interpolation is safe here.
+
+        When `hybrid` (Phase 4 user vector) is given, similarity is measured
+        against it instead of the raw resume embedding. When None → legacy
+        resume-join query, byte-for-byte the pre-Phase-4 behavior.
         """
         if not internship_ids:
             return {}
@@ -1176,17 +1300,30 @@ class RecommendationEngine:
         # Safe: internship_ids are ints fetched directly from DB, not user input
         ids_sql = ",".join(str(i) for i in internship_ids)
 
-        result = self.db.execute(
-            text(f"""
-                SELECT i.id, 1 - (i.embedding <=> r.embedding) AS similarity
-                FROM internships i
-                JOIN resumes r ON r.user_id = :user_id
-                WHERE i.id IN ({ids_sql})
-                  AND i.embedding IS NOT NULL
-                  AND r.embedding IS NOT NULL
-            """),
-            {"user_id": user_id},
-        ).fetchall()
+        if hybrid is not None:
+            # Phase 4: similarity vs the hybrid user vector (0.7*resume + 0.3*behavior).
+            result = self.db.execute(
+                text(f"""
+                    SELECT i.id, 1 - (i.embedding <=> CAST(:vec AS vector)) AS similarity
+                    FROM internships i
+                    WHERE i.id IN ({ids_sql})
+                      AND i.embedding IS NOT NULL
+                """),
+                {"vec": vector_to_pgvector_literal(hybrid)},
+            ).fetchall()
+        else:
+            # Legacy: similarity vs the raw resume embedding (pre-Phase-4 behavior).
+            result = self.db.execute(
+                text(f"""
+                    SELECT i.id, 1 - (i.embedding <=> r.embedding) AS similarity
+                    FROM internships i
+                    JOIN resumes r ON r.user_id = :user_id
+                    WHERE i.id IN ({ids_sql})
+                      AND i.embedding IS NOT NULL
+                      AND r.embedding IS NOT NULL
+                """),
+                {"user_id": user_id},
+            ).fetchall()
 
         return {row[0]: float(row[1]) for row in result if row[1] is not None}
 
@@ -1230,6 +1367,7 @@ class RecommendationEngine:
             if record:
                 record.similarity_score = rec.similarity_score
                 record.match_percentage = rec.match_percentage
+                record.ranking_score = rec.ranking_score
                 record.matched_skills = rec.matched_skills
                 record.missing_skills = rec.missing_skills
                 self.db.add(record)
@@ -1240,29 +1378,62 @@ class RecommendationEngine:
                         internship_id=rec.internship_id,
                         similarity_score=rec.similarity_score,
                         match_percentage=rec.match_percentage,
+                        ranking_score=rec.ranking_score,
                         matched_skills=rec.matched_skills,
                         missing_skills=rec.missing_skills,
                     )
                 )
         self.db.commit()
 
-    def _fetch_top_internships_for_refresh(self, user_id: int) -> List[Internship]:
-        result = self.db.execute(
-            text("""
-                SELECT i.id
-                FROM internships i
-                JOIN resumes r ON r.user_id = :user_id
-                WHERE i.embedding IS NOT NULL
-                  AND r.embedding IS NOT NULL
-                  AND i.is_active = true
-                ORDER BY i.embedding <=> r.embedding
-                LIMIT 50
-            """),
-            {"user_id": user_id},
-        ).fetchall()
+    def _fetch_top_internships_for_refresh(
+        self, user_id: int, hybrid: Optional[List[float]] = None
+    ) -> List[Internship]:
+        """
+        Top-50 candidate pool for refresh, ordered by embedding similarity.
+
+        Phase 4: when `hybrid` is given, order by similarity to the hybrid user
+        vector (0.7*resume + 0.3*behavior) instead of the raw resume embedding.
+        When None → legacy resume-join query, byte-for-byte pre-Phase-4 behavior.
+        Dismissed jobs are excluded from the pool in BOTH variants.
+        """
+        if hybrid is not None:
+            result = self.db.execute(
+                text(f"""
+                    SELECT i.id
+                    FROM internships i
+                    WHERE i.embedding IS NOT NULL
+                      AND i.is_active = true
+                      {_DISMISSED_EXCLUSION}
+                    ORDER BY i.embedding <=> CAST(:vec AS vector)
+                    LIMIT 50
+                """),
+                {"vec": vector_to_pgvector_literal(hybrid), "dismiss_uid": user_id},
+            ).fetchall()
+        else:
+            result = self.db.execute(
+                text(f"""
+                    SELECT i.id
+                    FROM internships i
+                    JOIN resumes r ON r.user_id = :user_id
+                    WHERE i.embedding IS NOT NULL
+                      AND r.embedding IS NOT NULL
+                      AND i.is_active = true
+                      {_DISMISSED_EXCLUSION}
+                    ORDER BY i.embedding <=> r.embedding
+                    LIMIT 50
+                """),
+                {"user_id": user_id, "dismiss_uid": user_id},
+            ).fetchall()
 
         if not result:
-            return self._fetch_active_internships()
+            return self._fetch_active_internships(user_id)
 
         internship_ids = [row.id for row in result if row.id is not None]
-        return self.db.query(Internship).filter(Internship.id.in_(internship_ids)).all()
+        return (
+            self.db.query(Internship)
+            .filter(
+                Internship.id.in_(internship_ids),
+                Internship.is_active.is_(True),
+            )
+            .all()
+        )

@@ -16,7 +16,7 @@ Key fixes from old version:
 """
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from app.database import SessionLocal
@@ -236,14 +236,25 @@ class ScraperOrchestrator:
 
         Returns: "inserted" | "updated" | "skipped"
         """
+        # Guard: skip listings with empty title BEFORE fingerprinting
+        # Prevents wasting CPU on hash generation and LLM calls
+        title = listing.get("title", "").strip()
+        if not title:
+            logger.warning("orchestrator.skip_empty_title listing=%s", str(listing)[:80])
+            return "skipped"
+
         fingerprint = self.deduplicator.generate_hash(
-            listing.get("title", ""),
+            title,
             listing.get("company", ""),
             listing.get("location", ""),
         )
 
+        now = datetime.now(timezone.utc)
+
         if fingerprint in existing_hashes:
-            # Job exists — update mutable fields only
+            # Job exists — update mutable fields only. A successfully parsed
+            # listing is positive freshness evidence, so reactivate it and clear
+            # any prior closure marker.
             existing = self.deduplicator.is_duplicate(fingerprint, db)
             if not existing:
                 return "skipped"
@@ -251,25 +262,31 @@ class ScraperOrchestrator:
             new_desc = listing.get("description", "")
             if new_desc and len(new_desc) > len(existing.description or ""):
                 existing.description = new_desc
+            if listing.get("application_url"):
+                existing.application_url = listing["application_url"]
+            if listing.get("posted_date"):
+                existing.posted_date = listing["posted_date"]
+            if listing.get("salary_range"):
+                existing.salary_range = listing["salary_range"]
 
             existing.is_active = True
-            existing.updated_at = datetime.utcnow()
+            existing.last_seen_at = now
+            existing.last_checked_at = now
+            existing.closed_at = None
+            existing.inactive_reason = None
+            existing.updated_at = now
             db.add(existing)
             db.commit()
             self._save_skills(existing.id, existing.description or "", db, title=existing.title or "")
+            # Mark skills as extracted after successful re-extraction
+            existing.skills_extracted = True
+            db.commit()
             return "updated"
-
-        # Guard: skip listings that somehow passed cleaner with empty title
-        # Prevents LLM being called with title="" which wastes API quota
-        title = listing.get("title", "").strip()
-        if not title:
-            logger.warning("orchestrator.skip_empty_title listing=%s", str(listing)[:80])
-            return "skipped"
 
         # New job — extract skills then insert
         skill_result = self.extractor.extract(
             text=listing.get("description", ""),
-            title=listing.get("title", ""),
+            title=title,
         )
 
         internship = Internship(
@@ -283,7 +300,10 @@ class ScraperOrchestrator:
             salary_range=listing.get("salary_range"),
             duplicate_hash=fingerprint,
             required_skills=skill_result["skills"],
+            last_seen_at=now,
+            last_checked_at=now,
             # embedding intentionally NOT set here — done by embedding_pipeline.py
+            skills_extracted=bool(skill_result["skills"]),
         )
         db.add(internship)
         db.commit()

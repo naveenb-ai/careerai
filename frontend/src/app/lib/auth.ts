@@ -10,6 +10,9 @@ export const authService = {
   async login(email: string, password: string): Promise<string> {
     const res = await api.post('/auth/login', { email, password });
     const token = res.data.access_token;
+    if (!token || typeof token !== 'string') {
+      throw new Error('Login succeeded but the server did not return an access token.');
+    }
     localStorage.setItem('token', token);
     const user = await authService.getMe();
     localStorage.setItem('user', JSON.stringify(user));

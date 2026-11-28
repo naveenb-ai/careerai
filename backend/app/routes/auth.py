@@ -5,6 +5,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import get_db
 from app.services.auth_service import AuthService
 
@@ -35,7 +36,14 @@ class _RateLimiter:
         calls.append(now)
         self._store[key] = calls
 
-_reset_limiter = _RateLimiter(max_calls=5, window_seconds=900)
+_auth_limiter = _RateLimiter(max_calls=5, window_seconds=900)
+_reset_limiter = _auth_limiter
+
+
+def _check_auth_rate_limit(request: Request) -> None:
+    if settings.RATE_LIMIT_ENABLED:
+        client_ip = request.client.host if request.client else "unknown"
+        _auth_limiter.check(client_ip)
 
 
 class RegisterRequest(BaseModel):
@@ -74,7 +82,8 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/login")
-def login(payload: LoginRequest, db: Session = Depends(get_db)):
+def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    _check_auth_rate_limit(request)
     try:
         result = AuthService.login_user(db, payload.email, payload.password)
     except ValueError as exc:
@@ -114,8 +123,7 @@ def request_reset(payload: ResetRequest, request: Request, db: Session = Depends
       • Calling this invalidates all previous unused tokens for the same user
         (enforced in AuthService.generate_reset_token).
     """
-    client_ip = request.client.host if request.client else "unknown"
-    _reset_limiter.check(client_ip)
+    _check_auth_rate_limit(request)
 
     # generate_reset_token returns None if email not found — do NOT raise an
     # error, as that would reveal whether the email is registered.

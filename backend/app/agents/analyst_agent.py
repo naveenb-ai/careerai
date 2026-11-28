@@ -304,7 +304,7 @@ class AnalystAgent:
 
             response = self.client.chat.completions.create(
 
-                model="llama-3.1-8b-instant",
+                model=getattr(settings, "LLM_DEFAULT_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
 
                 messages=[{"role": "user", "content": prompt}],
 

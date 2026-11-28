@@ -49,6 +49,35 @@ type OptimizeResult = {
   skill_suggestions: { skill: string; suggestion: string }[];
 };
 
+/** Convert FastAPI/Axios error payloads into text safe to render in React. */
+function getApiErrorMessage(error: unknown, fallback: string): string {
+  const detail = (error as any)?.response?.data?.detail;
+
+  if (typeof detail === 'string' && detail.trim()) {
+    return detail;
+  }
+
+  if (Array.isArray(detail)) {
+    const messages = detail
+      .map((item) => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item.msg === 'string') {
+          const field = Array.isArray(item.loc) ? item.loc.slice(-1).join('.') : '';
+          return field ? `${field}: ${item.msg}` : item.msg;
+        }
+        return null;
+      })
+      .filter((message): message is string => Boolean(message));
+    if (messages.length) return messages.join(' ');
+  }
+
+  if (typeof (error as any)?.message === 'string') {
+    return (error as any).message;
+  }
+
+  return fallback;
+}
+
 // ---------------------------------------------------------------------------
 // Helper components
 // ---------------------------------------------------------------------------
@@ -92,7 +121,7 @@ function confidenceBar(pct: number) {
       <div className="flex-1 h-1.5 rounded-full bg-white/10">
         <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%`, transition: 'width 0.6s ease' }} />
       </div>
-      <span className="text-xs text-white/50">{pct}%</span>
+      <span className="text-xs" style={{ color: 'var(--foreground-secondary)' }}>{pct}%</span>
     </div>
   );
 }
@@ -100,7 +129,7 @@ function confidenceBar(pct: number) {
 const PRIORITY_STYLES: Record<DetailedSkill['priority'], { chip: string; dot: string }> = {
   High:   { chip: 'bg-red-500/20 text-red-300 border border-red-500/30',       dot: 'bg-red-400' },
   Medium: { chip: 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30', dot: 'bg-yellow-400' },
-  Low:    { chip: 'bg-white/10 text-white/60 border border-white/15',           dot: 'bg-white/40' },
+  Low:    { chip: 'bg-white/10 text-foreground-secondary border border-white/15',           dot: 'bg-gray-400' },
 };
 
 function PriorityBadge({ priority }: { priority: DetailedSkill['priority'] }) {
@@ -132,7 +161,7 @@ function SkillCard({ item, idx }: { item: DetailedSkill; idx: number }) {
           <span className="font-semibold text-sm text-white text-left truncate">{item.skill}</span>
           <PriorityBadge priority={item.priority} />
         </div>
-        {open ? <ChevronUp className="w-4 h-4 text-white/40 shrink-0" /> : <ChevronDown className="w-4 h-4 text-white/40 shrink-0" />}
+        {open ? <ChevronUp className="w-4 h-4 shrink-0" style={{ color: 'var(--foreground-muted)' }} /> : <ChevronDown className="w-4 h-4 shrink-0" style={{ color: 'var(--foreground-muted)' }} />}
       </button>
 
       <AnimatePresence initial={false}>
@@ -147,14 +176,14 @@ function SkillCard({ item, idx }: { item: DetailedSkill; idx: number }) {
             <div className="p-4 space-y-4 border-t border-white/10">
               {item.why_it_matters && (
                 <div>
-                  <p className="text-[10px] uppercase tracking-wide text-white/40 mb-1">Why it matters</p>
+                  <p className="text-[10px] uppercase tracking-wide mb-1" style={{ color: 'var(--foreground-muted)' }}>Why it matters</p>
                   <p className="text-sm text-gray-300 leading-relaxed">{item.why_it_matters}</p>
                 </div>
               )}
 
               {item.how_to_learn.length > 0 && (
                 <div>
-                  <p className="text-[10px] uppercase tracking-wide text-white/40 mb-2">How to learn</p>
+                  <p className="text-[10px] uppercase tracking-wide mb-2" style={{ color: 'var(--foreground-muted)' }}>How to learn</p>
                   <ol className="space-y-1.5">
                     {item.how_to_learn.map((step, i) => (
                       <li key={i} className="flex gap-2 text-sm text-gray-300">
@@ -280,8 +309,8 @@ export function ResumeAnalyzer() {
         try { await api.post('/recommendations/refresh'); } catch { }
         try { api.post('/agent/trigger', { trigger: 'resume_upload' }).catch(() => {}); } catch { }
       }, 3000);
-    } catch (err: any) {
-      setError(err.response?.data?.detail || 'Upload failed. Please try again.');
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, 'Upload failed. Please try again.'));
       setUploading(false);
     } finally {
       setUploading(false);
@@ -384,11 +413,18 @@ export function ResumeAnalyzer() {
                 Detected Skills
               </h3>
               <div className="flex flex-wrap gap-2">
-                {skills.map((skill: any, idx: number) => (
-                  <span key={idx} className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-lg text-xs">
-                    {typeof skill === 'string' ? skill : skill.name}
-                  </span>
-                ))}
+                {skills.map((skill: any, idx: number) => {
+                  const label = typeof skill === 'string'
+                    ? skill
+                    : typeof skill?.name === 'string'
+                      ? skill.name
+                      : String(skill ?? '');
+                  return (
+                    <span key={idx} className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-lg text-xs">
+                      {label}
+                    </span>
+                  );
+                })}
               </div>
             </GlassCard>
           )}
@@ -442,7 +478,7 @@ export function ResumeAnalyzer() {
                     </div>
                     <p className="text-2xl font-bold text-blue-300 mt-1">{careerResult.target_role}</p>
                     <div className="mt-2">
-                      <span className="text-xs text-white/50">Confidence</span>
+                      <span className="text-xs" style={{ color: 'var(--foreground-secondary)' }}>Confidence</span>
                       {confidenceBar(careerResult.confidence)}
                     </div>
                     {careerResult.reasoning && (
@@ -451,7 +487,7 @@ export function ResumeAnalyzer() {
                   </div>
                   <div className="shrink-0">
                     <div className="text-center">
-                      <p className="text-xs text-white/40 mb-1 uppercase tracking-wide">Level</p>
+                      <p className="text-xs mb-1 uppercase tracking-wide" style={{ color: 'var(--foreground-muted)' }}>Level</p>
                       <span className="px-3 py-1.5 rounded-full text-sm font-semibold bg-blue-500/20 text-blue-300">
                         {careerResult.level}
                       </span>
@@ -502,7 +538,7 @@ export function ResumeAnalyzer() {
                       />
                     </div>
                     {careerResult.readiness_summary && (
-                      <p className="mt-3 text-sm text-white/60 leading-relaxed">{careerResult.readiness_summary}</p>
+                      <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--foreground-secondary)' }}>{careerResult.readiness_summary}</p>
                     )}
                   </GlassCard>
                 );
@@ -602,7 +638,7 @@ export function ResumeAnalyzer() {
                     <Rocket className="w-5 h-5 text-violet-400" />
                     <h2 className="text-lg font-semibold text-white">Your Next 7 Days</h2>
                   </div>
-                  <p className="text-xs text-white/40 mb-5">A realistic kickstart plan to close your top gaps.</p>
+                  <p className="text-xs mb-5" style={{ color: 'var(--foreground-muted)' }}>A realistic kickstart plan to close your top gaps.</p>
                   <ol className="relative border-l border-white/10 ml-2 space-y-5">
                     {careerResult.action_plan.map((step, i) => (
                       <li key={i} className="ml-5">
@@ -654,7 +690,7 @@ export function ResumeAnalyzer() {
               ================================================================ */}
           <div className="flex items-center gap-4 py-2">
             <div className="flex-1 h-px bg-white/10" />
-            <span className="text-xs text-white/30 uppercase tracking-widest">Bullet Rewriter</span>
+            <span className="text-xs uppercase tracking-widest" style={{ color: 'var(--foreground-muted)' }}>Bullet Rewriter</span>
             <div className="flex-1 h-px bg-white/10" />
           </div>
 

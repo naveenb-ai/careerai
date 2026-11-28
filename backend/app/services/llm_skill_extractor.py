@@ -237,13 +237,14 @@ def _call_llm(text: str, title: str) -> Optional[str]:
     )
     try:
         response = client.chat.completions.create(
-            model=getattr(settings, "LLM_EXTRACTION_MODEL", "llama-3.1-8b-instant"),
+            model=getattr(settings, "LLM_EXTRACTION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
             messages=[
                 {"role": "system", "content": _SYSTEM_PROMPT},
                 {"role": "user", "content": prompt},
             ],
             temperature=0.0,          # deterministic structured output
             max_tokens=300,
+            timeout=float(getattr(settings, "LLM_EXTRACTION_TIMEOUT_S", 8.0)),
         )
         return response.choices[0].message.content
     except Exception as exc:  # noqa: BLE001

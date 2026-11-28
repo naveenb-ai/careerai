@@ -3,63 +3,51 @@ from typing import Iterable
 
 import spacy
 
-nlp = spacy.load("en_core_web_sm")
+from app.services.skill_taxonomy import CANONICAL_SKILLS, SKILL_ALIASES, normalize_skill
 
-SKILL_KEYWORDS = {
-    "python",
-    "java",
-    "javascript",
-    "typescript",
-    "c++",
-    "c#",
-    "go",
-    "rust",
-    "sql",
-    "postgresql",
-    "mysql",
-    "mongodb",
-    "redis",
-    "docker",
-    "kubernetes",
-    "aws",
-    "gcp",
-    "azure",
-    "fastapi",
-    "django",
-    "flask",
-    "react",
-    "node",
-    "nodejs",
-    "html",
-    "css",
-    "git",
-    "linux",
-    "pandas",
-    "numpy",
-    "scikit-learn",
-    "tensorflow",
-    "pytorch",
-    "nlp",
-}
+nlp = spacy.load("en_core_web_sm")
 
 
 class SkillExtractor:
     @staticmethod
     def extract_skills(text: str) -> list[str]:
-        doc = nlp(text)
-        tokens = [t.text.lower() for t in doc if not t.is_stop and t.is_alpha]
-        text_lower = text.lower()
+        """
+        Extract skills from text by checking against CANONICAL_SKILLS and SKILL_ALIASES.
+        Uses exact word boundary matching and phrase scanning for multi-word skills.
+        """
+        if not text:
+            return []
 
-        skills = set()
-        for skill in SKILL_KEYWORDS:
-            if re.search(r"\b" + re.escape(skill) + r"\b", text_lower):
-                skills.add(skill)
-        for token in tokens:
-            if token in SKILL_KEYWORDS:
-                skills.add(token)
-        return sorted(skills)
+        text_lower = text.lower()
+        extracted = set()
+
+        # Check multi-word and single-word canonical skills & aliases
+        all_terms = set(CANONICAL_SKILLS.keys() if hasattr(CANONICAL_SKILLS, "keys") else CANONICAL_SKILLS) | set(SKILL_ALIASES.keys())
+
+        # Sort terms by length descending so longer phrases match first (e.g. "spring boot" before "boot")
+        sorted_terms = sorted(all_terms, key=len, reverse=True)
+
+        for term in sorted_terms:
+            # Escape special regex characters (like +, #, ., etc.)
+            escaped = re.escape(term)
+            # Use word boundaries where appropriate, handling punctuation gracefully
+            if re.search(r"\b" + escaped + r"\b", text_lower):
+                canonical = normalize_skill(term)
+                if canonical:
+                    extracted.add(canonical)
+
+        return sorted(list(extracted))
 
     @staticmethod
     def normalize_skills(skills: Iterable[str]) -> list[str]:
-        normalized = {s.strip().lower() for s in skills if s and s.strip()}
-        return sorted(normalized)
+        """
+        Normalize and validate a collection of skill strings using the skill taxonomy.
+        Drops any skill that cannot be normalized to a canonical skill.
+        """
+        normalized = set()
+        for s in skills:
+            if s and isinstance(s, str):
+                canonical = normalize_skill(s)
+                if canonical:
+                    normalized.add(canonical)
+        return sorted(list(normalized))

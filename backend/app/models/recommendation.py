@@ -17,6 +17,12 @@ class Recommendation(Base):
     )
     similarity_score: Mapped[float] = mapped_column(nullable=False)
     match_percentage: Mapped[float] = mapped_column(nullable=False)
+    # Composite + behavior ordering key (Phase 4). Used for LIST ORDER only —
+    # never displayed AS the match score (match_percentage is the user-visible
+    # number). Included in the API response so the frontend can attach it as
+    # score_at_time in interaction events (Phase 4.1 exposure context). Nullable;
+    # old rows fall back to match_percentage/100 until the next refresh rewrites them.
+    ranking_score: Mapped[Optional[float]] = mapped_column(nullable=True)
     # Semantic (cosine >= 0.70) matched/missing skills, computed ONCE at refresh time.
     # Persisted here so read paths never recompute embeddings and stay consistent
     # with the score. Nullable so existing rows / older refreshes don't break reads.

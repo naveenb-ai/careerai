@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import api from '../lib/api';
-import { internshipService, applicationService, recommendationService, internshipStatsService } from '../lib/services';
+import { internshipService, applicationService, recommendationService, internshipStatsService, interactionService } from '../lib/services';
 import { GlassCard } from '../components/GlassCard';
 import { SkillGapSection } from '../components/SkillGapSection';
 import { CompanyAvatar } from '../components/CompanyAvatar';
@@ -79,12 +79,9 @@ const Internships = () => {
   const navigate = useNavigate();
 
   // Recommendation data (drives card list and stats)
-  const [recs, setRecs] = useState<any[]>(() => {
-    try {
-      const c = localStorage.getItem('cached_recs');
-      return c ? JSON.parse(c) : [];
-    } catch { return []; }
-  });
+  // Recommendations are server-authoritative. Do not render a persisted snapshot
+  // before the API confirms that each internship is still active.
+  const [recs, setRecs] = useState<any[]>([]);
 
   // Supplemental internship list for search / load-more modes
   const [searchResults, setSearchResults] = useState<any[]>([]);
@@ -97,8 +94,9 @@ const Internships = () => {
   const [savingId, setSavingId] = useState<number | null>(null);
   const [stats, setStats] = useState<Stats>(EMPTY_STATS);
 
-  const [loading, setLoading] = useState(() => !localStorage.getItem('cached_recs'));
+  const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [closedIds, setClosedIds] = useState<Set<number>>(new Set());
   const [refreshMsg, setRefreshMsg] = useState('');
   const [refreshSuccess, setRefreshSuccess] = useState(false);
   const [refreshError, setRefreshError] = useState(false);
@@ -118,6 +116,9 @@ const Internships = () => {
   const [loadingExplain, setLoadingExplain] = useState<Record<number, boolean>>({});
   const [expandedExplain, setExpandedExplain] = useState<Record<number, boolean>>({});
 
+  // Phase 4.1: session_id from recommendation response for event context
+  const [recSessionId, setRecSessionId] = useState<string | null>(null);
+
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Load recommendations, saved applications, and stats on mount
@@ -130,11 +131,20 @@ const Internships = () => {
   const loadRecs = async () => {
     try {
       const data = await recommendationService.get();
-      const items = data.recommendations || [];
+      const items = (data.recommendations || []).filter(
+        (item: any) => item?.internship_id && item?.application_url
+      );
+      // Remove any legacy snapshot left by older builds. Recommendations are
+      // fetched fresh from the active-only API on every page visit.
+      localStorage.removeItem('cached_recs');
       setRecs(items);
-      localStorage.setItem('cached_recs', JSON.stringify(items));
+      setClosedIds(new Set());
+      setRecSessionId(data.session_id || null);  // Phase 4.1: expose session_id to events
     } catch {
-      // keep cached recs if API fails
+      // Never fall back to persisted recommendations: their internship status
+      // may have changed since the snapshot was saved.
+      setRecs([]);
+      localStorage.removeItem('cached_recs');
     } finally {
       setLoading(false);
     }
@@ -206,6 +216,33 @@ const Internships = () => {
 
   // ── Save / Unsave ──────────────────────────────────────────────────────────
 
+  const handleApply = async (internship: any, surfacedRank: number, scoreAtTime: number) => {
+    interactionService.log('job_clicked', internship.id, {
+      session_id: recSessionId || undefined,
+      surfaced_rank: surfacedRank,
+      score_at_time: scoreAtTime,
+    });
+    window.open(internship.url, '_blank');
+
+    // The external site owns the actual application result. Give the user a
+    // lightweight way to retire a listing when it clearly reports closure.
+    const closed = window.confirm(
+      'If the external page says applications are closed, click OK to hide this listing from your recommendations.'
+    );
+    if (closed) {
+      setClosedIds(prev => new Set(prev).add(internship.id));
+      setRecs(prev => {
+        const next = prev.filter(r => r.internship_id !== internship.id);
+        return next;
+      });
+      try {
+        await api.post(`/internships/${internship.id}/report-closed`);
+      } catch {
+        // The local removal still protects this session if the API is unavailable.
+      }
+    }
+  };
+
   const handleSave = async (internshipId: number) => {
     if (savingId !== null) return;
     setSavingId(internshipId);
@@ -228,6 +265,8 @@ const Internships = () => {
       try {
         const created = await applicationService.create(internshipId, 'saved');
         const appId = created.id;
+        // The applications endpoint records job_saved after persistence. Keep
+        // this UI path free of a second event for the same save action.
         setSavedMap(prev => new Map(prev).set(internshipId, appId));
       } catch (err: any) {
         // Rollback
@@ -251,7 +290,8 @@ const Internships = () => {
     setRefreshSuccess(false);
     setRefreshMsg(refreshMessages[Math.floor(Math.random() * refreshMessages.length)]);
     try {
-      await recommendationService.refresh();
+      const refreshData = await recommendationService.refresh();
+      if (refreshData?.session_id) setRecSessionId(refreshData.session_id);  // Phase 4.1
       api.post('/agent/trigger', { trigger: 'user_refresh' }).catch(() => {});
       await loadRecs();
       setRefreshSuccess(true);
@@ -293,7 +333,9 @@ const Internships = () => {
   const displayList = (() => {
     // Search mode: use search results, merge in rec match scores
     if (isSearchMode) {
-      return searchResults.map(item => {
+      return searchResults
+        .filter(item => !closedIds.has(item.id))
+        .map(item => {
         const rec = recs.find(r => r.internship_id === item.id);
         return rec
           ? {
@@ -304,10 +346,13 @@ const Internships = () => {
               tags:          (rec.matched_skills || []).slice(0, 3),
             }
           : item;
-      });
+        });
     }
-    // Normal mode: use recs list, map to card shape
-    let list = recs.map((rec: any) => ({
+    // Normal mode: use recs list, map to card shape. Closed IDs are a
+    // defensive client-side guard for a stale local cache.
+    let list = recs
+      .filter((rec: any) => !closedIds.has(rec.internship_id))
+      .map((rec: any) => ({
       id: rec.internship_id,
       company: rec.company || 'Company',
       position: rec.title || 'Position',
@@ -411,7 +456,7 @@ const Internships = () => {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-4xl font-bold mb-2 gradient-text">Internship Opportunities</h1>
-          <p className="text-white/60">AI-matched positions based on your profile</p>
+          <p style={{ color: 'var(--foreground-secondary)' }}>AI-matched positions based on your profile</p>
         </div>
         <div className="flex items-center gap-2">
           <motion.button
@@ -475,19 +520,19 @@ const Internships = () => {
               <h3 className="font-semibold mb-4">Advanced Filters</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-sm text-white/60 mb-2 block">Location</label>
+                  <label className="text-sm mb-2 block" style={{ color: 'var(--foreground-secondary)' }}>Location</label>
                   <div className="relative">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--foreground-muted)' }} />
                     <input type="text" placeholder="e.g. Chennai, Bengaluru..." value={locationFilter}
                       onChange={e => setLocationFilter(e.target.value)}
                       className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-blue-500/50" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-white/60 mb-2 block">Posted Within</label>
+                  <label className="text-sm mb-2 block" style={{ color: 'var(--foreground-secondary)' }}>Posted Within</label>
                   <select value={dateFilter} onChange={e => setDateFilter(e.target.value)}
-                    className="w-full border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-blue-500/50"
-                    style={{ background: '#1a1a2e', color: 'white' }}>
+                    className="form-select w-full border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-blue-500/50"
+                    style={{ backgroundColor: 'var(--input-background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}>
                     <option value="all">Any time</option>
                     <option value="today">Today</option>
                     <option value="week">This week</option>
@@ -510,7 +555,7 @@ const Internships = () => {
       <div className="glass-card rounded-2xl p-6 relative" style={{ overflow: 'visible', zIndex: 100 }}>
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1" style={{ position: 'relative', zIndex: 999 }}>
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: 'var(--foreground-muted)' }} />
             <input
               ref={searchInputRef}
               type="text"
@@ -533,10 +578,10 @@ const Internships = () => {
                   {searchSuggestions.map(s => (
                     <button key={s.id} onMouseDown={() => { setSearch(s.position); setShowSuggestions(false); setTimeout(() => loadSearch(s.position), 100); }}
                       className="w-full px-4 py-3 text-left hover:bg-white/10 transition-colors flex items-center gap-3">
-                      <Briefcase className="w-4 h-4 text-white/40" />
+                      <Briefcase className="w-4 h-4" style={{ color: 'var(--foreground-muted)' }} />
                       <div>
                         <p className="text-sm font-medium">{s.position}</p>
-                        <p className="text-xs text-white/60">{s.company} · {s.location}</p>
+                        <p className="text-xs" style={{ color: 'var(--foreground-secondary)' }}>{s.company} · {s.location}</p>
                       </div>
                     </button>
                   ))}
@@ -622,13 +667,16 @@ const Internships = () => {
 
       {/* Card grid */}
       <div className={`grid grid-cols-1 lg:grid-cols-2 gap-6 transition-opacity duration-300 ${refreshing ? 'opacity-0 pointer-events-none h-0 overflow-hidden' : 'opacity-100'}`}>
-        {displayList.map(internship => {
+        {displayList.map((internship, idx) => {
           const isSaved = savedMap.has(internship.id);
           const isSaving = savingId === internship.id;
           const pct = isSearchMode
             ? (searchScores[String(internship.id)] ?? internship.match ?? 0)
             : (internship.match ?? 0);
           const roleLabel = detectRoleLabel(internship.position);
+          // Phase 4.1: exposure context for behavioral events
+          const surfacedRank = idx + 1;
+          const scoreAtTime = internship.ranking_score ?? internship.match ?? 0;
 
           return (
             <GlassCard key={internship.id} hover>
@@ -665,6 +713,21 @@ const Internships = () => {
                       ? <Loader2 className="w-4 h-4 animate-spin" />
                       : <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-yellow-400' : ''}`} />
                     }
+                  </button>
+                  {/* Phase 4.1: Dismiss button — logs job_dismissed and removes locally */}
+                  <button
+                    onClick={() => {
+                      interactionService.log('job_dismissed', internship.id, {
+                        session_id: recSessionId || undefined,
+                        surfaced_rank: surfacedRank,
+                        score_at_time: scoreAtTime,
+                      });
+                      setRecs(prev => prev.filter(r => r.internship_id !== internship.id));
+                    }}
+                    title="Dismiss"
+                    className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white/80 transition-colors"
+                  >
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -738,7 +801,7 @@ const Internships = () => {
                   {isSaving ? 'Saving...' : isSaved ? 'Saved ✓' : 'Save'}
                 </motion.button>
                 <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                  onClick={() => window.open(internship.url, '_blank')}
+                  onClick={() => handleApply(internship, surfacedRank, scoreAtTime)}
                   className="glass-card px-4 py-2 rounded-xl">
                   <ExternalLink className="w-4 h-4" />
                 </motion.button>
@@ -749,7 +812,15 @@ const Internships = () => {
                 {loadingExplain[internship.id] ? '⚡ Analyzing...' : expandedExplain[internship.id] ? '↑ Hide explanation' : '⚡ Why this matches you?'}
               </button>
 
-              <button onClick={() => navigate(`/skill-gap/${internship.id}`)}
+              <button onClick={() => {
+                // Phase 4.1: log job_viewed when navigating to skill gap detail
+                interactionService.log('job_viewed', internship.id, {
+                  session_id: recSessionId || undefined,
+                  surfaced_rank: surfacedRank,
+                  score_at_time: scoreAtTime,
+                });
+                navigate(`/skill-gap/${internship.id}`);
+              }}
                 className="w-full text-xs text-white/60 hover:text-white transition-colors flex items-center justify-center gap-1 py-1">
                 View Skill Gap →
               </button>

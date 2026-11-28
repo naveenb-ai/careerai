@@ -1,5 +1,7 @@
+import logging
 import threading
-from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 class EmbeddingManager:
@@ -23,10 +25,10 @@ class EmbeddingManager:
 
         with self._lock:
             if normalized_text in self.cache:
-                print("[CACHE HIT]:", normalized_text)
+                logger.debug("embedding_manager.cache_hit key_len=%d", len(normalized_text))
                 return self.cache[normalized_text]
 
-        print("[CACHE MISS]:", normalized_text)
+        logger.debug("embedding_manager.cache_miss key_len=%d", len(normalized_text))
         from app.services.embedding_service import embed_text
 
         embedding = embed_text(normalized_text)

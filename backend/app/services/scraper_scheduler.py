@@ -139,7 +139,20 @@ def run_pipeline_once(*, reason: str = "scheduled") -> bool:
             scrape_results.get("failed", 0),
         )
 
-        # ── Phase 2: embed ─────────────────────────────────────────────
+        # ── Phase 2: retire confirmed-closed listings ────────────────────
+        # This is deliberately conservative: only explicit closed markers and
+        # 404/410 responses retire a listing; transient source failures do not.
+        from app.database import SessionLocal
+        from app.services.internship_freshness import retire_confirmed_closed_listings
+        freshness_db = SessionLocal()
+        try:
+            retired_count = retire_confirmed_closed_listings(freshness_db)
+        finally:
+            freshness_db.close()
+        scrape_results["retired"] = retired_count
+        logger.info("scraper.freshness retired=%d", retired_count)
+
+        # ── Phase 3: embed ─────────────────────────────────────────────
         t0 = time.perf_counter()
         embed_results = run_embedding()
         embed_elapsed = round(time.perf_counter() - t0, 2)
@@ -172,7 +185,10 @@ def run_pipeline_once(*, reason: str = "scheduled") -> bool:
         # high_match counts and recommendation lists stay current after new
         # internships are scraped.  Runs inline (not a sub-thread) so the lock
         # remains held — prevents the manual trigger from racing rec refresh.
-        if scrape_results.get("inserted", 0) > 0:
+        if (
+            scrape_results.get("inserted", 0) > 0
+            or scrape_results.get("retired", 0) > 0
+        ):
             _refresh_all_user_recommendations()
 
         return True

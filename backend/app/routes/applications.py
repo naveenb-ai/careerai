@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session, joinedload
 from app.database import get_db
@@ -7,7 +9,12 @@ from app.models.internship import Internship
 from app.schemas.application import (
     ApplicationCreate, ApplicationUpdate, ApplicationOut, ApplicationListResponse
 )
-from app.services.event_logger import log_event, EVENT_APPLICATION_STATUS_CHANGED
+from app.services.event_logger import (
+    log_event,
+    EVENT_APPLICATION_STATUS_CHANGED,
+    EVENT_JOB_APPLIED,
+    EVENT_JOB_SAVED,
+)
 
 router = APIRouter(prefix="/applications", tags=["applications"])
 
@@ -23,6 +30,16 @@ def create_application(
     internship = db.query(Internship).filter(Internship.id == body.internship_id).first()
     if not internship:
         raise HTTPException(status_code=404, detail="Internship not found")
+    if not internship.is_active:
+        raise HTTPException(
+            status_code=410,
+            detail="This internship is no longer accepting applications.",
+        )
+    if body.status not in VALID_STATUSES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid status. Must be one of: {VALID_STATUSES}",
+        )
     existing = db.query(Application).filter(
         Application.user_id == current_user.id,
         Application.internship_id == body.internship_id
@@ -38,6 +55,24 @@ def create_application(
     db.add(app)
     db.commit()
     db.refresh(app)
+
+    # A direct create into a tracked state is also a behavioral event. This
+    # covers manual tracker additions without requiring a second client call.
+    if body.status == "saved":
+        log_event(
+            EVENT_JOB_SAVED,
+            user_id=current_user.id,
+            internship_id=app.internship_id,
+            payload={"to_status": app.status},
+        )
+    elif body.status == "applied":
+        log_event(
+            EVENT_JOB_APPLIED,
+            user_id=current_user.id,
+            internship_id=app.internship_id,
+            payload={"from_status": None, "to_status": app.status},
+        )
+
     return db.query(Application).options(
         joinedload(Application.internship)
     ).filter(Application.id == app.id).first()
@@ -92,6 +127,9 @@ def update_application(
     if body.status and body.status != app.status:
         status_changed_from = app.status
         app.status = body.status
+        # Phase 4.1: auto-populate applied_at when status transitions TO "applied"
+        if app.status == "applied" and app.applied_at is None:
+            app.applied_at = datetime.now(timezone.utc)
     if body.notes is not None:
         app.notes = body.notes
     if body.applied_at is not None:
@@ -109,6 +147,17 @@ def update_application(
             internship_id=app.internship_id,
             payload={"from_status": status_changed_from, "to_status": app.status},
         )
+        # The behavior vector consumes job_applied. Emit it only when the
+        # application actually enters the applied state; editing notes or
+        # moving between later pipeline states must not duplicate the apply
+        # signal.
+        if app.status == "applied":
+            log_event(
+                EVENT_JOB_APPLIED,
+                user_id=current_user.id,
+                internship_id=app.internship_id,
+                payload={"from_status": status_changed_from, "to_status": app.status},
+            )
 
     return db.query(Application).options(
         joinedload(Application.internship)

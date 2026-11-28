@@ -1,4 +1,3 @@
-from typing import Tuple
 import uuid
 
 from fastapi import UploadFile
@@ -25,10 +24,18 @@ class ResumeUploadService:
         if size > MAX_FILE_SIZE:
             raise ValueError("File too large")
 
-    def upload_to_r2(self, file: UploadFile, user_id: int) -> Tuple[str, str]:
+    def upload_to_r2(self, file: UploadFile, user_id: int) -> str:
+        """
+        Upload file to storage and return the storage key.
+
+        The key should be stored in Resume.file_url (not a URL).
+        Signed URLs are generated on-demand via SupabaseStorage.create_signed_url().
+        """
         key = f"{user_id}/{uuid.uuid4()}_{file.filename or 'resume'}"
-        file_url = self.storage.upload(key, file.file, file.content_type or "application/octet-stream")
-        return key, file_url
+        uploaded_key = self.storage.upload(
+            key, file.file, file.content_type or "application/octet-stream"
+        )
+        return uploaded_key
 
     def create_or_replace_resume(
         self,

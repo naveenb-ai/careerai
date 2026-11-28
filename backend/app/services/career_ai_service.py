@@ -45,7 +45,7 @@ Return ONLY the JSON, no explanation, no markdown."""
 
     try:
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model=getattr(settings, "LLM_DEFAULT_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
             messages=[{"role": "user", "content": prompt}],
             max_tokens=1000,
             temperature=0.3,

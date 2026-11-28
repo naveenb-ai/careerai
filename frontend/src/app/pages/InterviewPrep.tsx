@@ -200,7 +200,7 @@ export function InterviewPrep() {
                 <Icon className="w-6 h-6" />
               </div>
               <h3 className="font-semibold mb-1">{category.title}</h3>
-              <p className="text-sm text-white/60">
+              <p className="text-sm" style={{ color: 'var(--foreground-secondary)' }}>
                 {questions.filter((q: any) => (q.category || '').toLowerCase().includes(category.id)).length || (questions.length > 0 ? 0 : '—')} questions
               </p>
             </GlassCard>
@@ -363,11 +363,12 @@ export function InterviewPrep() {
               <select
                 value={selectedInternship || ''}
                 onChange={(e) => setSelectedInternship(Number(e.target.value))}
-                className="w-full bg-gray-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 cursor-pointer"
+                className="form-select w-full border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 cursor-pointer"
+                style={{ backgroundColor: 'var(--input-background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               >
-                <option value="" className="bg-gray-900">Select an internship...</option>
+                <option value="">Select an internship...</option>
                 {internships.map((i: any) => (
-                  <option key={i.id} value={i.id} className="bg-gray-900">
+                  <option key={i.id} value={i.id}>
                     {i.title} � {i.company}
                   </option>
                 ))}

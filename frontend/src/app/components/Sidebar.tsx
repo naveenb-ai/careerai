@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { motion } from 'motion/react';
 import {
@@ -9,13 +9,17 @@ import {
   KanbanSquare,
   MessageSquare,
   Linkedin,
-  
+
   ChevronLeft,
   ChevronRight,
   Sparkles,
   Mail,
 } from 'lucide-react';
 import { authService } from '../lib/auth';
+
+interface SidebarProps {
+  onClose?: () => void;
+}
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
@@ -28,13 +32,20 @@ const menuItems = [
   { icon: Linkedin, label: 'LinkedIn Analyzer', path: '/linkedin-analyzer' },
 ];
 
-export function Sidebar() {
+export function Sidebar({ onClose }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
   const user = authService.getUser();
   const initials = user?.name
     ? user.name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2)
     : 'U';
+
+  // Close sidebar on navigation (for mobile)
+  useEffect(() => {
+    if (onClose) {
+      onClose();
+    }
+  }, [location.pathname, onClose]);
 
   return (
     <motion.aside
@@ -88,15 +99,17 @@ export function Sidebar() {
               >
                 <Icon
                   className={`w-5 h-5 ${
-                    isActive ? 'text-blue-400' : 'text-white/60'
+                    isActive ? 'text-blue-400' : 'text-sidebar-foreground-secondary'
                   }`}
+                  style={!isActive ? { color: 'var(--sidebar-foreground-secondary)' } : undefined}
                 />
                 <motion.span
                   initial={false}
                   animate={{ opacity: collapsed ? 0 : 1 }}
                   className={`text-sm ${
-                    isActive ? 'text-white font-medium' : 'text-white/60'
+                    isActive ? 'text-white font-medium' : ''
                   }`}
+                  style={!isActive ? { color: 'var(--sidebar-foreground-secondary)' } : undefined}
                 >
                   {item.label}
                 </motion.span>
@@ -119,7 +132,7 @@ export function Sidebar() {
               className="ml-3 overflow-hidden"
             >
               <p className="text-sm font-medium truncate">{user?.name || 'User'}</p>
-              <p className="text-xs text-white/60 truncate">{user?.email || ''}</p>
+              <p className="text-xs truncate" style={{ color: 'var(--sidebar-foreground-secondary)' }}>{user?.email || ''}</p>
             </motion.div>
           )}
         </div>

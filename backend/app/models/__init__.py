@@ -14,6 +14,7 @@ from app.models.experience import Experience  # noqa: F401
 from app.models.explanation_cache import ExplanationCache  # noqa: F401
 from app.models.interaction_event import InteractionEvent  # noqa: F401
 from app.models.internship import Internship  # noqa: F401
+from app.models.internship_closure_report import InternshipClosureReport  # noqa: F401
 from app.models.internship_skill import InternshipSkill  # noqa: F401
 from app.models.interview_answer import InterviewAnswer  # noqa: F401
 from app.models.interview_question import InterviewQuestion  # noqa: F401

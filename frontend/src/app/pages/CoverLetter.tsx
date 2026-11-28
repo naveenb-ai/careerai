@@ -140,7 +140,7 @@ export function CoverLetter() {
       {/* Header */}
       <div>
         <h1 className="text-4xl font-bold mb-2 gradient-text">Cover Letter Generator</h1>
-        <p className="text-white/60">
+        <p style={{ color: 'var(--foreground-secondary)' }}>
           AI generates a personalised letter from your resume and the job description.
           Edit freely, then approve when ready.
         </p>
@@ -152,22 +152,22 @@ export function CoverLetter() {
 
         <div className="space-y-4">
           <div>
-            <label className="text-sm text-white/60 mb-2 block">Select Internship</label>
+            <label className="text-sm mb-2 block" style={{ color: 'var(--foreground-secondary)' }}>Select Internship</label>
             <select
               value={selectedId}
               onChange={e => setSelectedId(e.target.value ? Number(e.target.value) : '')}
-              className="w-full border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 cursor-pointer"
-              style={{ background: '#1a1a2e' }}
+              className="form-select w-full border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 cursor-pointer"
+              style={{ backgroundColor: 'var(--input-background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
             >
-              <option value="" style={{ background: '#1a1a2e' }}>Choose an internship…</option>
+              <option value="">Choose an internship…</option>
               {internships.map(i => (
-                <option key={i.id} value={i.id} style={{ background: '#1a1a2e' }}>
+                <option key={i.id} value={i.id}>
                   {i.title} — {i.company}
                 </option>
               ))}
             </select>
             {selectedInternship && (
-              <p className="text-xs text-white/40 mt-1 ml-1">
+              <p className="text-xs mt-1 ml-1" style={{ color: 'var(--foreground-muted)' }}>
                 {selectedInternship.location} · {selectedInternship.source}
               </p>
             )}

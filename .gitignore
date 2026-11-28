@@ -71,3 +71,12 @@ test.ipynb
 career_ai_backup.sql
 
 *.claude/
+
+# Memory-kit session state — generated bookkeeping
+.claude/state/*
+!.claude/state/.gitkeep
+# Personal hot cache — commit deliberately if the team shares it
+.claude/memory/MEMORY.md
+# Session notes; keep the template
+context/handoffs/*.md
+!context/handoffs/HANDOFF-TEMPLATE.md

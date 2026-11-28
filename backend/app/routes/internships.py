@@ -1,12 +1,16 @@
+from datetime import datetime, timezone
 from math import ceil
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import or_, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import get_db
 from app.models.internship import Internship
+from app.models.internship_closure_report import InternshipClosureReport
 from app.models.internship_skill import InternshipSkill
 from app.models.recommendation import Recommendation
 from app.models.resume import Resume
@@ -195,7 +199,12 @@ async def internship_stats(
     # buckets shown on the cards.
     high_match = (
         db.query(Rec)
-        .filter(Rec.user_id == user.id, Rec.match_percentage >= HIGH_MATCH_THRESHOLD)
+        .join(Rec.internship)
+        .filter(
+            Rec.user_id == user.id,
+            Rec.match_percentage >= HIGH_MATCH_THRESHOLD,
+            Internship.is_active.is_(True),
+        )
         .count()
     )
 
@@ -219,9 +228,80 @@ async def internship_stats(
         "saved": saved,
     }
 
+@router.post("/{internship_id}/report-closed")
+async def report_closed_internship(
+    internship_id: int,
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+    db: Session = Depends(get_db),
+):
+    """
+    Record one user's report that a listing's external application page is closed.
+
+    A single report does NOT deactivate the listing. The listing is marked
+    inactive only after REPORT_CLOSURE_QUORUM distinct users have reported it
+    (default 3, configurable in settings). The unique constraint on
+    (internship_id, user_id) prevents one user from inflating the count.
+
+    Response fields:
+      - report_count: total distinct reports currently recorded
+      - quorum: the threshold required to close the listing
+      - quorum_met: whether the listing was deactivated in this call
+      - already_reported: True if this user had already reported this listing
+    """
+    try:
+        user = AuthService.verify_token(db, credentials.credentials)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(exc)) from exc
+
+    internship = db.query(Internship).filter(Internship.id == internship_id).first()
+    if not internship:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Internship not found")
+
+    # Attempt to insert a report row; swallow the unique-constraint violation
+    # if this user already reported this listing.
+    already_reported = False
+    try:
+        report = InternshipClosureReport(internship_id=internship_id, user_id=user.id)
+        db.add(report)
+        db.flush()  # detect constraint violation before commit
+    except IntegrityError:
+        db.rollback()
+        already_reported = True
+
+    # Count total distinct reports for this listing.
+    report_count: int = (
+        db.query(InternshipClosureReport)
+        .filter(InternshipClosureReport.internship_id == internship_id)
+        .count()
+    )
+
+    quorum = settings.REPORT_CLOSURE_QUORUM
+    quorum_met = report_count >= quorum
+
+    if quorum_met and internship.is_active:
+        now = datetime.now(timezone.utc)
+        internship.is_active = False
+        internship.closed_at = now
+        internship.last_checked_at = now
+        internship.inactive_reason = "user_reported_closed"
+
+    db.commit()
+
+    return {
+        "internship_id": internship_id,
+        "report_count": report_count,
+        "quorum": quorum,
+        "quorum_met": quorum_met,
+        "already_reported": already_reported,
+    }
+
+
 @router.get("/{internship_id}", response_model=InternshipDetailResponse)
 async def get_internship(internship_id: int, db: Session = Depends(get_db)):
-    internship = db.query(Internship).filter(Internship.id == internship_id).first()
+    internship = db.query(Internship).filter(
+        Internship.id == internship_id,
+        Internship.is_active.is_(True),
+    ).first()
     if not internship:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Internship not found")
     skills = db.query(InternshipSkill).filter(
@@ -256,7 +336,10 @@ async def skill_gap(
     if not resume:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Resume not found")
 
-    internship = db.query(Internship).filter(Internship.id == internship_id).first()
+    internship = db.query(Internship).filter(
+        Internship.id == internship_id,
+        Internship.is_active.is_(True),
+    ).first()
     if not internship:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Internship not found")
 
@@ -316,7 +399,10 @@ async def skill_gap_simulations(
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(exc)) from exc
 
-    internship = db.query(Internship).filter(Internship.id == internship_id).first()
+    internship = db.query(Internship).filter(
+        Internship.id == internship_id,
+        Internship.is_active.is_(True),
+    ).first()
     if not internship:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Internship not found")
 

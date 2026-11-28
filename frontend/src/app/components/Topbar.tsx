@@ -1,20 +1,23 @@
 import { useState, useRef, useEffect } from 'react';
-import { Bell, Search, Settings, LogOut } from 'lucide-react';
+import { Bell, Search, Settings, Menu } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { authService } from '../lib/auth';
 import { notificationService } from '../lib/services';
 import { useNavigate } from 'react-router';
 
-export function Topbar() {
+interface TopbarProps {
+  onMenuClick?: () => void;
+}
+
+export function Topbar({ onMenuClick }: TopbarProps) {
   const user = authService.getUser();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [expandedNotif, setExpandedNotif] = useState<number | null>(null);
   const notifRef = useRef<HTMLDivElement>(null);
-  const settingsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     loadNotifications();
@@ -24,9 +27,6 @@ export function Topbar() {
     function handleClickOutside(e: MouseEvent) {
       if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
         setShowNotifications(false);
-      }
-      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
-        setShowSettings(false);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
@@ -90,11 +90,19 @@ export function Topbar() {
     : 'U';
 
   return (
-    <div className="h-20 glass-card border-b border-white/10 flex items-center justify-between px-8" style={{ position: 'relative', zIndex: 99999 }}>
-      {/* Search */}
-      <div className="flex-1 max-w-xl">
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+    <div className="h-20 glass-card border-b border-white/10 flex items-center justify-between px-4 sm:px-8" style={{ position: 'relative', zIndex: 99999 }}>
+      {/* Left side - Mobile menu + Search */}
+      <div className="flex-1 max-w-xl flex items-center gap-4">
+        {/* Mobile menu button */}
+        <button
+          onClick={onMenuClick}
+          className="lg:hidden p-2 glass-card rounded-xl hover:bg-white/10 transition-colors"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        {/* Search */}
+        <div className="relative flex-1">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: 'var(--foreground-muted)' }} />
           <input
             type="text"
             value={searchQuery}
@@ -114,7 +122,7 @@ export function Topbar() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => { setShowNotifications(!showNotifications); setShowSettings(false); }}
+            onClick={() => setShowNotifications(!showNotifications)}
             className="relative p-2 glass-card rounded-xl hover:bg-white/10 transition-colors"
           >
             <Bell className="w-5 h-5" />
@@ -158,27 +166,41 @@ export function Topbar() {
                       <p className="text-white/25 text-xs mt-1">Run a recommendation refresh to get job alerts</p>
                     </div>
                   ) : (
-                    notifications.slice(0, 15).map((n: any) => (
-                      <div
-                        key={n.id}
-                        onClick={() => handleMarkRead(n.id)}
-                        className={`flex gap-3 p-4 border-b border-white/5 transition-colors cursor-pointer hover:bg-white/5 ${!n.is_read ? 'bg-blue-500/5' : ''}`}
-                      >
-                        {/* Unread dot */}
-                        <div className="flex-shrink-0 pt-1.5">
-                          {!n.is_read
-                            ? <div className="w-2 h-2 rounded-full bg-blue-400" />
-                            : <div className="w-2 h-2" />}
+                    notifications.slice(0, 15).map((n: any) => {
+                      const isExpanded = expandedNotif === n.id;
+                      return (
+                        <div
+                          key={n.id}
+                          onClick={(e) => {
+                            // Don't mark as read if clicking to expand
+                            if (!isExpanded) {
+                              handleMarkRead(n.id);
+                            }
+                            setExpandedNotif(isExpanded ? null : n.id);
+                          }}
+                          className={`flex gap-3 p-4 border-b border-white/5 transition-colors cursor-pointer hover:bg-white/5 ${!n.is_read ? 'bg-blue-500/5' : ''}`}
+                        >
+                          {/* Unread dot */}
+                          <div className="flex-shrink-0 pt-1.5">
+                            {!n.is_read
+                              ? <div className="w-2 h-2 rounded-full bg-blue-400" />
+                              : <div className="w-2 h-2" />}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className={`text-sm leading-tight ${!n.is_read ? 'font-semibold text-white' : 'font-medium text-white/80'}`}>
+                              {n.title}
+                            </p>
+                            <p className={`text-xs text-white/55 mt-0.5 transition-all ${isExpanded ? 'max-h-none' : 'line-clamp-2 max-h-[2.5rem]'}`}>
+                              {n.message}
+                            </p>
+                            <p className="text-[10px] text-white/30 mt-1">{timeAgo(n.created_at)}</p>
+                            {isExpanded && (
+                              <p className="text-[10px] text-blue-400/80 mt-1">Click to collapse</p>
+                            )}
+                          </div>
                         </div>
-                        <div className="min-w-0 flex-1">
-                          <p className={`text-sm leading-tight ${!n.is_read ? 'font-semibold text-white' : 'font-medium text-white/80'}`}>
-                            {n.title}
-                          </p>
-                          <p className="text-xs text-white/55 mt-0.5 line-clamp-2">{n.message}</p>
-                          <p className="text-[10px] text-white/30 mt-1">{timeAgo(n.created_at)}</p>
-                        </div>
-                      </div>
-                    ))
+                      );
+                    })
                   )}
                 </div>
               </motion.div>
@@ -187,38 +209,15 @@ export function Topbar() {
         </div>
 
 
-        {/* Settings */}
-        <div className="relative" ref={settingsRef}>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => { setShowSettings(!showSettings); setShowNotifications(false); }}
-            className="p-2 glass-card rounded-xl hover:bg-white/10 transition-colors"
-          >
-            <Settings className="w-5 h-5 text-white/80" />
-          </motion.button>
-
-          <AnimatePresence>
-            {showSettings && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="absolute right-0 top-12 w-48 glass-card border border-white/10 rounded-xl shadow-xl z-50 overflow-hidden"
-              >
-                <div className="p-2">
-                  <button
-                    onClick={() => { authService.logout(); window.location.href = '/login'; }}
-                    className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-red-500/20 text-red-500 dark:text-red-400 transition-colors text-sm"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    Logout
-                  </button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+        {/* Settings - Navigate to Settings page */}
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => navigate('/settings')}
+          className="p-2 glass-card rounded-xl hover:bg-white/10 transition-colors"
+        >
+          <Settings className="w-5 h-5 text-white/80" />
+        </motion.button>
 
         {/* User Avatar */}
         <div className="flex items-center gap-3">

@@ -12,6 +12,7 @@ import { InterviewPrep } from "./pages/InterviewPrep";
 import { LinkedInAnalyzer } from "./pages/LinkedInAnalyzer";
 import { ResumeBuilder } from "./pages/ResumeBuilder";
 import { CoverLetter } from "./pages/CoverLetter";
+import { Settings } from "./pages/Settings";
 
 export const router = createBrowserRouter([
   {
@@ -36,6 +37,7 @@ export const router = createBrowserRouter([
       { path: "linkedin-analyzer", Component: LinkedInAnalyzer },
       { path: "resume-builder", Component: ResumeBuilder },
       { path: "cover-letter", Component: CoverLetter },
+      { path: "settings", Component: Settings },
     ],
   },
 ]);

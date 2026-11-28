@@ -6,10 +6,11 @@
 @layer base {
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #0A0A0F;
-    color: white;
+    background: var(--background);
+    color: var(--foreground);
     position: relative;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   body::before {
@@ -26,14 +27,93 @@
     pointer-events: none;
     z-index: 0;
   }
+
+  /* Light mode background */
+  :root body::before {
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.08), transparent),
+      radial-gradient(ellipse 60% 50% at 0% 50%, rgba(139, 92, 246, 0.05), transparent),
+      radial-gradient(ellipse 60% 50% at 100% 50%, rgba(6, 182, 212, 0.05), transparent);
+  }
+
+  /* Input and form element styling with proper contrast */
+  input,
+  textarea,
+  select {
+    color: var(--foreground);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--input-placeholder);
+  }
+
+  /* Select dropdown styling */
+  select {
+    background-color: var(--input-background);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  select option {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .dark select option {
+    background: #1a1a2e;
+    color: #ffffff;
+  }
+
+  /* Better visibility for select in light mode */
+  :root select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%230A0A0F' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+  }
+
+  .dark select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  }
+}
+
+/* Form control styling utilities */
+@layer components {
+  .form-input {
+    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-input-placeholder focus:outline-none focus:border-blue-500/50 transition-colors;
+  }
+
+  .form-input:dark {
+    @apply bg-white/5 border border-white/10;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-foreground-secondary;
+  }
+
+  .form-help {
+    @apply text-xs text-foreground-muted;
+  }
+
+  .form-select {
+    @apply w-full border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-colors appearance-none cursor-pointer;
+  }
 }
 
 .glass-card {
   overflow: visible;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--card);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.1),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-card {
   box-shadow: 
     0 8px 32px 0 rgba(0, 0, 0, 0.37),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
@@ -46,10 +126,17 @@
 .glass-card-hover:hover {
   transform: translateY(-4px);
   box-shadow: 
-    0 20px 48px 0 rgba(0, 0, 0, 0.5),
+    0 20px 48px 0 rgba(0, 0, 0, 0.1),
     0 0 20px 0 rgba(59, 130, 246, 0.3),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
   border-color: rgba(59, 130, 246, 0.3);
+}
+
+.dark .glass-card-hover:hover {
+  box-shadow: 
+    0 20px 48px 0 rgba(0, 0, 0, 0.5),
+    0 0 20px 0 rgba(59, 130, 246, 0.3),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .gradient-text {
@@ -79,6 +166,14 @@
     radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.2) 0px, transparent 50%);
 }
 
+/* Light mode adjustments */
+:root .mesh-gradient {
+  background: 
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
+}
 
 /* Hide scrollbars globally */
 * {

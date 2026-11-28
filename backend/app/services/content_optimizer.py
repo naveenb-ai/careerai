@@ -90,7 +90,7 @@ class ContentOptimizer:
         )
         try:
             response = self.client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model=getattr(settings, "LLM_DEFAULT_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
                 messages=[
                     {"role": "system", "content": "You write LinkedIn headlines."},
                     {"role": "user", "content": prompt},
@@ -133,7 +133,7 @@ class ContentOptimizer:
         )
         try:
             response = self.client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model=getattr(settings, "LLM_DEFAULT_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
                 messages=[
                     {"role": "system", "content": "You write LinkedIn About sections."},
                     {"role": "user", "content": prompt},
@@ -151,7 +151,7 @@ class ContentOptimizer:
             if self.client:
                 try:
                     response = self.client.chat.completions.create(
-                        model="llama-3.1-8b-instant",
+                        model=getattr(settings, "LLM_DEFAULT_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
                         messages=[
                             {"role": "system", "content": "You optimize LinkedIn bullets."},
                             {"role": "user", "content": BULLET_IMPROVE_PROMPT.format(bullet=bullet, role_context=role_context, feedback=feedback or "none")},

@@ -34,6 +34,15 @@ EVENT_MATCH_VIEWED = "match_viewed"
 EVENT_WHATIF_SIMULATED = "whatif_simulated"
 EVENT_APPLICATION_STATUS_CHANGED = "application_status_changed"
 
+# Phase 4 — interaction vocabulary that feeds the behavior vector. Logged by the
+# frontend via POST /api/interactions/log. `job_dismissed` is ALSO consumed by
+# the recommendation engine as a hard suppression filter (never re-shown).
+EVENT_JOB_VIEWED = "job_viewed"
+EVENT_JOB_CLICKED = "job_clicked"
+EVENT_JOB_SAVED = "job_saved"
+EVENT_JOB_APPLIED = "job_applied"
+EVENT_JOB_DISMISSED = "job_dismissed"
+
 
 def log_event(
     event_type: str,

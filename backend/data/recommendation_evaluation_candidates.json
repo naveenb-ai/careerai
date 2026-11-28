@@ -1,0 +1,1116 @@
+[
+  {
+    "user_id": 1,
+    "user_skills": [],
+    "recommendations": [
+      {
+        "rank": 1,
+        "internship_id": 498,
+        "title": "Recruitment & Talent Acquisition - Other",
+        "company": "Skillentrix Technologies",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [],
+        "required_skills": []
+      },
+      {
+        "rank": 2,
+        "internship_id": 494,
+        "title": "Campus Ambassador Internship",
+        "company": "SKILLsFLICK",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [],
+        "required_skills": []
+      },
+      {
+        "rank": 3,
+        "internship_id": 536,
+        "title": "Campus Ambassador Internship",
+        "company": "Skill Vedanth",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [],
+        "required_skills": []
+      },
+      {
+        "rank": 4,
+        "internship_id": 233,
+        "title": "Talent Acquisition Internship",
+        "company": "Esds Software Solutions",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "applicant tracking system",
+          "communication",
+          "javascript"
+        ],
+        "required_skills": [
+          "applicant tracking system",
+          "communication",
+          "javascript"
+        ]
+      },
+      {
+        "rank": 5,
+        "internship_id": 450,
+        "title": "College Representative Internship",
+        "company": "Skill Orbit",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "communication"
+        ],
+        "required_skills": [
+          "communication"
+        ]
+      },
+      {
+        "rank": 6,
+        "internship_id": 596,
+        "title": "Marketing Internship",
+        "company": "Skill Vedanth Pvt Ltd",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [],
+        "required_skills": []
+      },
+      {
+        "rank": 7,
+        "internship_id": 300,
+        "title": "Talent Acquisition Executive Internship",
+        "company": "ACA Technologies",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "communication"
+        ],
+        "required_skills": [
+          "communication"
+        ]
+      },
+      {
+        "rank": 8,
+        "internship_id": 417,
+        "title": "Machine Learning",
+        "company": "Interview Ghost",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "computer vision",
+          "docker",
+          "fastapi",
+          "machine learning",
+          "nlp"
+        ],
+        "required_skills": [
+          "computer vision",
+          "docker",
+          "fastapi",
+          "machine learning",
+          "nlp"
+        ]
+      },
+      {
+        "rank": 9,
+        "internship_id": 385,
+        "title": "Video & Website Editor",
+        "company": "Tactical Response Automation Pvt. Ltd.",
+        "location": "Noida",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [],
+        "required_skills": []
+      },
+      {
+        "rank": 10,
+        "internship_id": 402,
+        "title": "AI Graphic Designer",
+        "company": "Axe Consultancy And Security Services LLC",
+        "location": "Dehradun",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "machine learning"
+        ],
+        "required_skills": [
+          "machine learning"
+        ]
+      }
+    ],
+    "human_relevance": null,
+    "_instructions": "For each recommendation, set human_relevance to a list of internship_ids you judge RELEVANT for this user based on their skills and the internship requirements. Leave as null if you cannot judge. Do not copy match_percentage as your judgment."
+  },
+  {
+    "user_id": 4,
+    "user_skills": [
+      "docker",
+      "fastapi",
+      "git",
+      "javascript",
+      "nlp",
+      "postgresql",
+      "python",
+      "pytorch",
+      "scikit-learn",
+      "sql"
+    ],
+    "recommendations": [
+      {
+        "rank": 1,
+        "internship_id": 434,
+        "title": "Software Development",
+        "company": "Digital Heroes",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "git",
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "git",
+          "java",
+          "python"
+        ]
+      },
+      {
+        "rank": 2,
+        "internship_id": 519,
+        "title": "Python Development",
+        "company": "Amrata",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "python"
+        ]
+      },
+      {
+        "rank": 3,
+        "internship_id": 50,
+        "title": "Python Data Analyst",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 4,
+        "internship_id": 396,
+        "title": "AR Developer",
+        "company": "Pixrity Private Limited",
+        "location": "Hubli",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "javascript"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "javascript"
+        ]
+      },
+      {
+        "rank": 5,
+        "internship_id": 27,
+        "title": "Software Engineer Intern - Cisco Women Internship Program",
+        "company": "Cisco",
+        "location": "Bangalore",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 6,
+        "internship_id": 148,
+        "title": "Python Software Engineer (Backend)",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 7,
+        "internship_id": 51,
+        "title": "Risk and Finance Data Analyst-2 (Python)",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 8,
+        "internship_id": 239,
+        "title": "Software Development Internship",
+        "company": "Itransition",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "git",
+          "github",
+          "javascript"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "git",
+          "github",
+          "javascript",
+          "php",
+          "ruby"
+        ]
+      },
+      {
+        "rank": 9,
+        "internship_id": 149,
+        "title": "Python Developer - Generative AI",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 10,
+        "internship_id": 99,
+        "title": "Python Developer Intern",
+        "company": "CargoFL",
+        "location": "Pune Division, Maharashtra, India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      }
+    ],
+    "human_relevance": null,
+    "_instructions": "For each recommendation, set human_relevance to a list of internship_ids you judge RELEVANT for this user based on their skills and the internship requirements. Leave as null if you cannot judge. Do not copy match_percentage as your judgment."
+  },
+  {
+    "user_id": 5,
+    "user_skills": [
+      "docker",
+      "fastapi",
+      "git",
+      "javascript",
+      "nlp",
+      "postgresql",
+      "python",
+      "pytorch",
+      "scikit-learn",
+      "sql"
+    ],
+    "recommendations": [
+      {
+        "rank": 1,
+        "internship_id": 434,
+        "title": "Software Development",
+        "company": "Digital Heroes",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "git",
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "git",
+          "java",
+          "python"
+        ]
+      },
+      {
+        "rank": 2,
+        "internship_id": 519,
+        "title": "Python Development",
+        "company": "Amrata",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "python"
+        ]
+      },
+      {
+        "rank": 3,
+        "internship_id": 50,
+        "title": "Python Data Analyst",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 4,
+        "internship_id": 396,
+        "title": "AR Developer",
+        "company": "Pixrity Private Limited",
+        "location": "Hubli",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "javascript"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "javascript"
+        ]
+      },
+      {
+        "rank": 5,
+        "internship_id": 27,
+        "title": "Software Engineer Intern - Cisco Women Internship Program",
+        "company": "Cisco",
+        "location": "Bangalore",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 6,
+        "internship_id": 148,
+        "title": "Python Software Engineer (Backend)",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 7,
+        "internship_id": 51,
+        "title": "Risk and Finance Data Analyst-2 (Python)",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 8,
+        "internship_id": 239,
+        "title": "Software Development Internship",
+        "company": "Itransition",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "git",
+          "github",
+          "javascript"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "git",
+          "github",
+          "javascript",
+          "php",
+          "ruby"
+        ]
+      },
+      {
+        "rank": 9,
+        "internship_id": 149,
+        "title": "Python Developer - Generative AI",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 10,
+        "internship_id": 99,
+        "title": "Python Developer Intern",
+        "company": "CargoFL",
+        "location": "Pune Division, Maharashtra, India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      }
+    ],
+    "human_relevance": null,
+    "_instructions": "For each recommendation, set human_relevance to a list of internship_ids you judge RELEVANT for this user based on their skills and the internship requirements. Leave as null if you cannot judge. Do not copy match_percentage as your judgment."
+  },
+  {
+    "user_id": 3,
+    "user_skills": [
+      "python"
+    ],
+    "recommendations": [
+      {
+        "rank": 1,
+        "internship_id": 519,
+        "title": "Python Development",
+        "company": "Amrata",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "python"
+        ]
+      },
+      {
+        "rank": 2,
+        "internship_id": 27,
+        "title": "Software Engineer Intern - Cisco Women Internship Program",
+        "company": "Cisco",
+        "location": "Bangalore",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 3,
+        "internship_id": 148,
+        "title": "Python Software Engineer (Backend)",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 4,
+        "internship_id": 51,
+        "title": "Risk and Finance Data Analyst-2 (Python)",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 5,
+        "internship_id": 149,
+        "title": "Python Developer - Generative AI",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 6,
+        "internship_id": 99,
+        "title": "Python Developer Intern",
+        "company": "CargoFL",
+        "location": "Pune Division, Maharashtra, India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 7,
+        "internship_id": 50,
+        "title": "Python Data Analyst",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 8,
+        "internship_id": 170,
+        "title": "Junior Backend Python Developer",
+        "company": "Digitap.ai",
+        "location": "Bengaluru, Karnataka, India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 9,
+        "internship_id": 617,
+        "title": "Information Technology",
+        "company": "Unessa Foundation",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "java",
+          "python"
+        ]
+      },
+      {
+        "rank": 10,
+        "internship_id": 434,
+        "title": "Software Development",
+        "company": "Digital Heroes",
+        "location": "Remote",
+        "match_percentage": 83.3,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [
+          "git"
+        ],
+        "required_skills": [
+          "git",
+          "java",
+          "python"
+        ]
+      }
+    ],
+    "human_relevance": null,
+    "_instructions": "For each recommendation, set human_relevance to a list of internship_ids you judge RELEVANT for this user based on their skills and the internship requirements. Leave as null if you cannot judge. Do not copy match_percentage as your judgment."
+  },
+  {
+    "user_id": 9,
+    "user_skills": [],
+    "recommendations": [
+      {
+        "rank": 1,
+        "internship_id": 426,
+        "title": "Python Development",
+        "company": "Qubixo",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "communication",
+          "css",
+          "django",
+          "flask",
+          "html",
+          "machine learning",
+          "python",
+          "rest api"
+        ],
+        "required_skills": [
+          "communication",
+          "css",
+          "django",
+          "flask",
+          "html",
+          "machine learning",
+          "python",
+          "rest api"
+        ]
+      },
+      {
+        "rank": 2,
+        "internship_id": 439,
+        "title": "Python Development",
+        "company": "Sankar Group",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "algorithms",
+          "css",
+          "flask",
+          "html",
+          "java",
+          "machine learning",
+          "numpy",
+          "pandas",
+          "postgresql",
+          "python",
+          "rest api"
+        ],
+        "required_skills": [
+          "algorithms",
+          "css",
+          "flask",
+          "html",
+          "java",
+          "machine learning",
+          "numpy",
+          "pandas",
+          "postgresql",
+          "python",
+          "rest api"
+        ]
+      },
+      {
+        "rank": 3,
+        "internship_id": 420,
+        "title": "Python Development",
+        "company": "TSTEPS PRIVATE LIMITED",
+        "location": "Bengaluru",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "css",
+          "django",
+          "flask",
+          "html",
+          "machine learning",
+          "mongodb",
+          "mysql",
+          "postgresql",
+          "python",
+          "rest api"
+        ],
+        "required_skills": [
+          "css",
+          "django",
+          "flask",
+          "html",
+          "machine learning",
+          "mongodb",
+          "mysql",
+          "postgresql",
+          "python",
+          "rest api"
+        ]
+      },
+      {
+        "rank": 4,
+        "internship_id": 610,
+        "title": "Python Development",
+        "company": "CloudZapier",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "algorithms",
+          "django",
+          "flask",
+          "machine learning",
+          "python",
+          "rest api"
+        ],
+        "required_skills": [
+          "algorithms",
+          "django",
+          "flask",
+          "machine learning",
+          "python",
+          "rest api"
+        ]
+      },
+      {
+        "rank": 5,
+        "internship_id": 440,
+        "title": "Python Development",
+        "company": "Dealzup",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "css",
+          "django",
+          "html",
+          "machine learning",
+          "python"
+        ],
+        "required_skills": [
+          "css",
+          "django",
+          "html",
+          "machine learning",
+          "python"
+        ]
+      },
+      {
+        "rank": 6,
+        "internship_id": 512,
+        "title": "Python Development",
+        "company": "She Can Foundation",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "communication",
+          "css",
+          "django",
+          "flask",
+          "html",
+          "machine learning",
+          "microservices",
+          "python",
+          "rest api"
+        ],
+        "required_skills": [
+          "communication",
+          "css",
+          "django",
+          "flask",
+          "html",
+          "machine learning",
+          "microservices",
+          "python",
+          "rest api"
+        ]
+      },
+      {
+        "rank": 7,
+        "internship_id": 519,
+        "title": "Python Development",
+        "company": "Amrata",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "python"
+        ],
+        "required_skills": [
+          "python"
+        ]
+      },
+      {
+        "rank": 8,
+        "internship_id": 516,
+        "title": "Python Development",
+        "company": "NayePankh Foundation",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "html",
+          "python"
+        ],
+        "required_skills": [
+          "html",
+          "python"
+        ]
+      },
+      {
+        "rank": 9,
+        "internship_id": 367,
+        "title": "Python Development",
+        "company": "Basti Ki Pathshala Foundation",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "data analysis",
+          "python"
+        ],
+        "required_skills": [
+          "data analysis",
+          "python"
+        ]
+      },
+      {
+        "rank": 10,
+        "internship_id": 432,
+        "title": "Backend Development",
+        "company": "She Can Foundation",
+        "location": "Remote",
+        "match_percentage": 0.0,
+        "matched_skills": [],
+        "missing_skills": [
+          "express",
+          "html",
+          "javascript",
+          "mongodb",
+          "mysql",
+          "node.js",
+          "rest api"
+        ],
+        "required_skills": [
+          "django",
+          "express",
+          "html",
+          "java",
+          "javascript",
+          "mongodb",
+          "mysql",
+          "node.js",
+          "php",
+          "python",
+          "rest api"
+        ]
+      }
+    ],
+    "human_relevance": null,
+    "_instructions": "For each recommendation, set human_relevance to a list of internship_ids you judge RELEVANT for this user based on their skills and the internship requirements. Leave as null if you cannot judge. Do not copy match_percentage as your judgment."
+  },
+  {
+    "user_id": 2,
+    "user_skills": [
+      "aws",
+      "azure",
+      "django",
+      "docker",
+      "fastapi",
+      "gcp",
+      "go",
+      "java",
+      "kubernetes",
+      "mongodb",
+      "postgresql",
+      "python",
+      "redis",
+      "rust",
+      "sql"
+    ],
+    "recommendations": [
+      {
+        "rank": 1,
+        "internship_id": 99,
+        "title": "Python Developer Intern",
+        "company": "CargoFL",
+        "location": "Pune Division, Maharashtra, India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 2,
+        "internship_id": 27,
+        "title": "Software Engineer Intern - Cisco Women Internship Program",
+        "company": "Cisco",
+        "location": "Bangalore",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 3,
+        "internship_id": 375,
+        "title": "AWS Engineer",
+        "company": "Vimix Technologies LLP",
+        "location": "Coimbatore",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "aws",
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "aws",
+          "python"
+        ]
+      },
+      {
+        "rank": 4,
+        "internship_id": 50,
+        "title": "Python Data Analyst",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 5,
+        "internship_id": 149,
+        "title": "Python Developer - Generative AI",
+        "company": "Company",
+        "location": "India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 6,
+        "internship_id": 519,
+        "title": "Python Development",
+        "company": "Amrata",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "python"
+        ]
+      },
+      {
+        "rank": 7,
+        "internship_id": 87,
+        "title": "Python Django Developer Intern",
+        "company": "Aventus Informatics",
+        "location": "Thrissur, Kerala, India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "django",
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Django",
+          "Python"
+        ]
+      },
+      {
+        "rank": 8,
+        "internship_id": 170,
+        "title": "Junior Backend Python Developer",
+        "company": "Digitap.ai",
+        "location": "Bengaluru, Karnataka, India",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Python"
+        ]
+      },
+      {
+        "rank": 9,
+        "internship_id": 617,
+        "title": "Information Technology",
+        "company": "Unessa Foundation",
+        "location": "Remote",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "python"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "java",
+          "python"
+        ]
+      },
+      {
+        "rank": 10,
+        "internship_id": 196,
+        "title": "Java Backend Developer Intern",
+        "company": "SkilloVilla",
+        "location": "Greater Bengaluru Area",
+        "match_percentage": 100.0,
+        "matched_skills": [
+          "java"
+        ],
+        "missing_skills": [],
+        "required_skills": [
+          "Java"
+        ]
+      }
+    ],
+    "human_relevance": null,
+    "_instructions": "For each recommendation, set human_relevance to a list of internship_ids you judge RELEVANT for this user based on their skills and the internship requirements. Leave as null if you cannot judge. Do not copy match_percentage as your judgment."
+  }
+]

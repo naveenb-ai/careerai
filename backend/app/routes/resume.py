@@ -69,13 +69,13 @@ def upload_resume(
         status_code = status.HTTP_413_REQUEST_ENTITY_TOO_LARGE if size > MAX_FILE_SIZE else status.HTTP_400_BAD_REQUEST
         raise HTTPException(status_code=status_code, detail=str(exc)) from exc
 
-    key, url = service.upload_to_r2(file, user.id)
+    storage_key = service.upload_to_r2(file, user.id)
     file_type = ALLOWED_TYPES.get(file.content_type, "unknown")
     resume = service.create_or_replace_resume(
         db=db,
         user_id=user.id,
         file_name=file.filename or "resume",
-        file_url=url,
+        file_url=storage_key,  # Store key, not URL, for privacy
         file_size=size,
         file_type=file_type,
     )
@@ -85,9 +85,26 @@ def upload_resume(
     # Runs as a second background task so it doesn't slow down the upload response.
     background_tasks.add_task(_trigger_rec_refresh, user.id)
 
+    # Generate signed URL for response (time-limited, private access)
+    storage = get_storage()
     file_url = resume.file_url
-    if file_url and not str(file_url).lower().startswith("http"):
-        file_url = get_storage().get_public_url(file_url)
+    if file_url:
+        # Handle legacy URLs (migrate on access)
+        if str(file_url).lower().startswith("http"):
+            extracted_key = storage.parse_legacy_url(file_url)
+            if extracted_key:
+                file_url = storage.create_signed_url(extracted_key)
+            else:
+                # Invalid legacy URL - fail safely
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Invalid resume URL format"
+                )
+        else:
+            # New format: generate signed URL from key
+            file_url = storage.create_signed_url(file_url)
+    else:
+        file_url = None
 
     return {
         "id": str(resume.id),
@@ -113,9 +130,25 @@ def get_my_resume(
     if not resume:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Resume not found")
 
+    storage = get_storage()
     file_url = resume.file_url
-    if file_url and not str(file_url).lower().startswith("http"):
-        file_url = get_storage().get_public_url(file_url)
+    if file_url:
+        # Handle legacy URLs (migrate on access)
+        if str(file_url).lower().startswith("http"):
+            extracted_key = storage.parse_legacy_url(file_url)
+            if extracted_key:
+                file_url = storage.create_signed_url(extracted_key)
+            else:
+                # Invalid legacy URL - fail safely
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Invalid resume URL format"
+                )
+        else:
+            # New format: generate signed URL from key
+            file_url = storage.create_signed_url(file_url)
+    else:
+        file_url = None
 
     return {
         "id": str(resume.id),
@@ -142,8 +175,17 @@ def delete_my_resume(
     if not resume:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Resume not found")
 
-    if resume.file_url and not str(resume.file_url).lower().startswith("http"):
-        get_storage().delete(resume.file_url)
+    if resume.file_url:
+        storage = get_storage()
+        # Determine if we have a legacy URL or a key
+        if str(resume.file_url).lower().startswith("http"):
+            # Legacy URL: extract key before deletion
+            extracted_key = storage.parse_legacy_url(resume.file_url)
+            if extracted_key:
+                storage.delete(extracted_key)
+        else:
+            # New format: key directly
+            storage.delete(resume.file_url)
 
     service.delete_resume(db, user.id)
     return {"message": "Resume deleted"}

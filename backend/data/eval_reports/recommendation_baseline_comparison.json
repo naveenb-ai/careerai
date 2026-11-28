@@ -1,0 +1,1440 @@
+{
+  "dataset": {
+    "users": [
+      2,
+      4,
+      5,
+      9
+    ],
+    "n_users": 4,
+    "candidates_per_user": 10,
+    "labels": 40
+  },
+  "baselines": {
+    "CareerAI": {
+      "aggregate": {
+        "P@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "P@5": {
+          "mean": 0.95,
+          "std": 0.08660254037844385
+        },
+        "P@10": {
+          "mean": 0.925,
+          "std": 0.1299038105676658
+        },
+        "AP@5": {
+          "mean": 0.971875,
+          "std": 0.048713928962874686
+        },
+        "AP@10": {
+          "mean": 0.9684098639455783,
+          "std": 0.054715720664271966
+        },
+        "nDCG@5": {
+          "mean": 0.9889573983079386,
+          "std": 0.01912634717839639
+        },
+        "nDCG@10": {
+          "mean": 0.9873189155092436,
+          "std": 0.02196428263306382
+        },
+        "MRR": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "per_user": [
+        {
+          "user_id": 2,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 0.8,
+            "P@10": 0.7,
+            "AP@5": 0.8875,
+            "AP@10": 0.8736394557823128,
+            "nDCG@5": 0.9558295932317544,
+            "nDCG@10": 0.9492756620369743,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 375,
+              "relevance": 0
+            },
+            {
+              "rank": 4,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 87,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 170,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 617,
+              "relevance": 0
+            },
+            {
+              "rank": 10,
+              "internship_id": 196,
+              "relevance": 0
+            }
+          ]
+        },
+        {
+          "user_id": 4,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 99,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 5,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 99,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 9,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 426,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 439,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 420,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 610,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 440,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 512,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 516,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 367,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 432,
+              "relevance": 1
+            }
+          ]
+        }
+      ]
+    },
+    "Skill-overlap": {
+      "aggregate": {
+        "P@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "P@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "P@10": {
+          "mean": 0.925,
+          "std": 0.1299038105676658
+        },
+        "AP@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "AP@10": {
+          "mean": 0.9920634920634921,
+          "std": 0.013746434980705373
+        },
+        "nDCG@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "nDCG@10": {
+          "mean": 0.9977801442501391,
+          "std": 0.003844902944233016
+        },
+        "MRR": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "per_user": [
+        {
+          "user_id": 2,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 0.7,
+            "AP@5": 1.0,
+            "AP@10": 0.9682539682539683,
+            "nDCG@5": 1.0,
+            "nDCG@10": 0.9911205770005563,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 87,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 170,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 196,
+              "relevance": 0
+            },
+            {
+              "rank": 8,
+              "internship_id": 375,
+              "relevance": 0
+            },
+            {
+              "rank": 9,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 617,
+              "relevance": 0
+            }
+          ]
+        },
+        {
+          "user_id": 4,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 239,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 5,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 239,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 9,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 367,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 420,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 426,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 432,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 439,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 440,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 512,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 516,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 610,
+              "relevance": 1
+            }
+          ]
+        }
+      ]
+    },
+    "Embedding-only": {
+      "aggregate": {
+        "P@1": {
+          "mean": 0.75,
+          "std": 0.4330127018922193
+        },
+        "P@5": {
+          "mean": 0.9,
+          "std": 0.17320508075688773
+        },
+        "P@10": {
+          "mean": 0.925,
+          "std": 0.1299038105676658
+        },
+        "AP@5": {
+          "mean": 0.8694444444444445,
+          "std": 0.22612885543260347
+        },
+        "AP@10": {
+          "mean": 0.8927295918367346,
+          "std": 0.1857977970874268
+        },
+        "nDCG@5": {
+          "mean": 0.9045721255123196,
+          "std": 0.16528592707096829
+        },
+        "nDCG@10": {
+          "mean": 0.9256750034949273,
+          "std": 0.12873467021916524
+        },
+        "MRR": {
+          "mean": 0.8333333333333333,
+          "std": 0.28867513459481287
+        }
+      },
+      "per_user": [
+        {
+          "user_id": 2,
+          "metrics": {
+            "P@1": 0.0,
+            "P@5": 0.6,
+            "P@10": 0.7,
+            "AP@5": 0.4777777777777777,
+            "AP@10": 0.5709183673469387,
+            "nDCG@5": 0.6182885020492784,
+            "nDCG@10": 0.702700013979709,
+            "MRR": 0.3333333333333333
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 375,
+              "relevance": 0
+            },
+            {
+              "rank": 2,
+              "internship_id": 617,
+              "relevance": 0
+            },
+            {
+              "rank": 3,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 196,
+              "relevance": 0
+            },
+            {
+              "rank": 7,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 87,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 170,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 4,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 99,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 5,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 99,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 9,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 420,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 439,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 426,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 610,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 440,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 512,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 516,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 367,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 432,
+              "relevance": 1
+            }
+          ]
+        }
+      ]
+    },
+    "TF-IDF": {
+      "aggregate": {
+        "P@1": {
+          "mean": 0.6666666666666666,
+          "std": 0.4714045207910317
+        },
+        "P@5": {
+          "mean": 0.7999999999999999,
+          "std": 0.282842712474619
+        },
+        "P@10": {
+          "mean": 0.9,
+          "std": 0.14142135623730953
+        },
+        "AP@5": {
+          "mean": 0.8333333333333334,
+          "std": 0.23570226039551584
+        },
+        "AP@10": {
+          "mean": 0.8601473922902493,
+          "std": 0.1977814545563734
+        },
+        "nDCG@5": {
+          "mean": 0.883640309935711,
+          "std": 0.16455745180244757
+        },
+        "nDCG@10": {
+          "mean": 0.9100885829435136,
+          "std": 0.12715394541346656
+        },
+        "MRR": {
+          "mean": 0.8333333333333334,
+          "std": 0.23570226039551584
+        }
+      },
+      "per_user": [
+        {
+          "user_id": 2,
+          "metrics": {
+            "P@1": 0.0,
+            "P@5": 0.4,
+            "P@10": 0.7,
+            "AP@5": 0.5,
+            "AP@10": 0.5804421768707482,
+            "nDCG@5": 0.6509209298071326,
+            "nDCG@10": 0.7302657488305411,
+            "MRR": 0.5
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 375,
+              "relevance": 0
+            },
+            {
+              "rank": 2,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 617,
+              "relevance": 0
+            },
+            {
+              "rank": 4,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 196,
+              "relevance": 0
+            },
+            {
+              "rank": 6,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 170,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 87,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 99,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 4,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 99,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 5,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 99,
+              "relevance": 1
+            }
+          ]
+        }
+      ]
+    },
+    "Match-percentage": {
+      "aggregate": {
+        "P@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "P@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "P@10": {
+          "mean": 0.925,
+          "std": 0.1299038105676658
+        },
+        "AP@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "AP@10": {
+          "mean": 0.9920634920634921,
+          "std": 0.013746434980705373
+        },
+        "nDCG@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "nDCG@10": {
+          "mean": 0.9977801442501391,
+          "std": 0.003844902944233016
+        },
+        "MRR": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "per_user": [
+        {
+          "user_id": 2,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 0.7,
+            "AP@5": 1.0,
+            "AP@10": 0.9682539682539683,
+            "nDCG@5": 1.0,
+            "nDCG@10": 0.9911205770005563,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 87,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 170,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 196,
+              "relevance": 0
+            },
+            {
+              "rank": 8,
+              "internship_id": 375,
+              "relevance": 0
+            },
+            {
+              "rank": 9,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 617,
+              "relevance": 0
+            }
+          ]
+        },
+        {
+          "user_id": 4,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 519,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 5,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 27,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 50,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 51,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 99,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 148,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 149,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 239,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 396,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 434,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 519,
+              "relevance": 1
+            }
+          ]
+        },
+        {
+          "user_id": 9,
+          "metrics": {
+            "P@1": 1.0,
+            "P@5": 1.0,
+            "P@10": 1.0,
+            "AP@5": 1.0,
+            "AP@10": 1.0,
+            "nDCG@5": 1.0,
+            "nDCG@10": 1.0,
+            "MRR": 1.0
+          },
+          "ranking": [
+            {
+              "rank": 1,
+              "internship_id": 367,
+              "relevance": 1
+            },
+            {
+              "rank": 2,
+              "internship_id": 420,
+              "relevance": 1
+            },
+            {
+              "rank": 3,
+              "internship_id": 426,
+              "relevance": 1
+            },
+            {
+              "rank": 4,
+              "internship_id": 432,
+              "relevance": 1
+            },
+            {
+              "rank": 5,
+              "internship_id": 439,
+              "relevance": 1
+            },
+            {
+              "rank": 6,
+              "internship_id": 440,
+              "relevance": 1
+            },
+            {
+              "rank": 7,
+              "internship_id": 512,
+              "relevance": 1
+            },
+            {
+              "rank": 8,
+              "internship_id": 516,
+              "relevance": 1
+            },
+            {
+              "rank": 9,
+              "internship_id": 519,
+              "relevance": 1
+            },
+            {
+              "rank": 10,
+              "internship_id": 610,
+              "relevance": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

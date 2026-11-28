@@ -30,6 +30,13 @@ class Internship(Base):
     posted_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
     salary_range: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # Freshness lifecycle metadata. Listings are soft-retired rather than deleted,
+    # preserving recommendation/application history while preventing stale jobs
+    # from being shown to new candidates.
+    last_seen_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_checked_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    closed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    inactive_reason: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
@@ -70,4 +77,5 @@ class Internship(Base):
         Index("idx_internships_active",     "is_active"),
         Index("idx_internships_source",     "source"),
         Index("idx_internships_created_at", "created_at"),  # stats new_this_week query
+        Index("idx_internships_active_checked", "is_active", "last_checked_at"),
     )

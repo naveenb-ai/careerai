@@ -80,12 +80,13 @@ function DraggableCard({ app, onDelete }: CardProps) {
         />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-tight truncate">{app.company}</p>
-          <p className="text-xs text-white/50 truncate mt-0.5">{app.position}</p>
+          <p className="text-xs truncate mt-0.5" style={{ color: 'var(--foreground-secondary)' }}>{app.position}</p>
         </div>
         <button
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => { e.stopPropagation(); onDelete(app.id); }}
-          className="p-1 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-500/20 text-white/30 hover:text-red-400 transition-all flex-shrink-0"
+          className="p-1 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-500/20 hover:text-red-400 transition-all flex-shrink-0"
+          style={{ color: 'var(--foreground-muted)' }}
         >
           <Trash2 className="w-3.5 h-3.5" />
         </button>

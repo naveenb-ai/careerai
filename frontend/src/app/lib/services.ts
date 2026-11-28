@@ -4,9 +4,9 @@ export const resumeService = {
   async upload(file: File) {
     const form = new FormData();
     form.append('file', file);
-    const res = await api.post('/resumes/upload', form, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    });
+    // Let the browser/Axios set the multipart boundary automatically.
+    // The shared request interceptor still adds Authorization: Bearer <token>.
+    const res = await api.post('/resumes/upload', form);
     return res.data;
   },
   async getMyResume() {
@@ -160,6 +160,16 @@ export const applicationService = {
   },
   async delete(id: number) {
     await api.delete(`/applications/${id}`);
+  },
+};
+
+export const interactionService = {
+  async log(eventType: string, internshipId: number, extra?: { session_id?: string; surfaced_rank?: number; score_at_time?: number }) {
+    try {
+      await api.post('/interactions/log', { event_type: eventType, internship_id: internshipId, ...extra });
+    } catch {
+      // fire-and-forget: swallow errors, never block UI
+    }
   },
 };
 

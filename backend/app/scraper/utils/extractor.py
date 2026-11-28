@@ -75,7 +75,10 @@ class SkillExtractor:
         alias_skills = self._layer2_alias_match(combined)
         skills = list(dict.fromkeys(skills + alias_skills))  # merge, preserve order, dedupe
 
-        if len(skills) >= 2:
+        # Docstring: "LLM only when < 3 skills found" — so return early when
+        # rule-based + alias matching finds 3 or more. (Previously ">= 2" which
+        # skipped the LLM even for exactly 2 skills, contradicting the docstring.)
+        if len(skills) >= 3:
             return {
                 "skills": sorted(skills),
                 "confidence": 0.9,
@@ -149,6 +152,11 @@ class SkillExtractor:
         Call Groq to extract skills when rule-based finds < 3.
         Only called for jobs with unusual/vague descriptions.
         Cost: ~$0.0001 per call. At 100 calls/day = $0.01/day.
+
+        LLM output is grounded against the canonical skill taxonomy via
+        normalize_skill() so only recognized skills reach the DB. This
+        prevents taxonomy drift between the scraper path and the
+        recommendation engine's skill-matching path (REC-02).
         """
         try:
             client = self._get_groq_client()
@@ -162,15 +170,16 @@ Description: {description}
 
 Rules:
 - Only extract concrete technical skills (languages, frameworks, tools, platforms)
-- Normalize to canonical names (e.g. "JS" → "JavaScript")  
+- Normalize to canonical names (e.g. "JS" → "JavaScript")
 - Maximum 10 skills
 - Return: ["skill1", "skill2", ...]"""
 
             response = client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model=self._llm_model(),
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.0,   # deterministic for structured output
                 max_tokens=150,
+                timeout=self._llm_timeout(),
             )
 
             import json
@@ -186,17 +195,34 @@ Rules:
             start, end = raw.find("["), raw.rfind("]") + 1
             if start != -1 and end > start:
                 skills = json.loads(raw[start:end])
-                # Normalize and validate
-                return [
-                    s.strip().lower()
-                    for s in skills
-                    if isinstance(s, str) and s.strip()
-                ][:10]
+                # Ground each candidate against the canonical taxonomy (REC-02).
+                # normalize_skill returns a canonical name or None for unknowns.
+                # Only taxonomy-recognized skills are stored so the scraper path
+                # stays consistent with the recommendation engine's matching path.
+                from app.services.skill_taxonomy import normalize_skill
+                grounded = []
+                for s in skills:
+                    if not isinstance(s, str) or not s.strip():
+                        continue
+                    canonical = normalize_skill(s.strip())
+                    if canonical:
+                        grounded.append(canonical)
+                return grounded[:10]
 
         except Exception as exc:
             logger.warning("skill_extractor.llm_failed error=%s", exc)
 
         return []
+
+    def _llm_model(self) -> str:
+        """Return the configured provider model for scraper extraction."""
+        from app.config import settings
+        return getattr(settings, "LLM_EXTRACTION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+
+    def _llm_timeout(self) -> float:
+        """Return the configured LLM call timeout in seconds (REC-03)."""
+        from app.config import settings
+        return float(getattr(settings, "LLM_EXTRACTION_TIMEOUT_S", 8.0))
 
     def _get_groq_client(self):
         """Lazy-init Groq client."""

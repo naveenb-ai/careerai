@@ -1,0 +1,260 @@
+{
+  "metadata": {
+    "ground_truth_file": "data\\recommendation_ground_truth.json",
+    "evaluation_type": "human-judged offline ranking evaluation",
+    "relevance_source": "human_relevance",
+    "missing_labels": "excluded as unknown; never treated as irrelevant"
+  },
+  "dataset": {
+    "users": 6,
+    "total_labeled_recommendations": 55,
+    "total_relevant_labels": 49,
+    "total_irrelevant_labels": 6,
+    "mean_label_coverage": 0.9166666666666666
+  },
+  "metrics": {
+    "P@1": {
+      "mean": 0.8333333333333334,
+      "median": 1.0,
+      "std": 0.408248290463863,
+      "n": 6
+    },
+    "P@5": {
+      "mean": 0.96,
+      "median": 1.0,
+      "std": 0.08944271909999157,
+      "n": 5
+    },
+    "P@10": {
+      "mean": 0.925,
+      "median": 1.0,
+      "std": 0.15000000000000002,
+      "n": 4
+    },
+    "AP@5": {
+      "mean": 0.9775,
+      "median": 1.0,
+      "std": 0.05031152949374529,
+      "n": 5
+    },
+    "AP@10": {
+      "mean": 0.9684098639455783,
+      "median": 1.0,
+      "std": 0.06318027210884358,
+      "n": 4
+    },
+    "nDCG@5": {
+      "mean": 0.9911659186463508,
+      "median": 1.0,
+      "std": 0.01975360642552278,
+      "n": 5
+    },
+    "nDCG@10": {
+      "mean": 0.9873189155092436,
+      "median": 1.0,
+      "std": 0.025362168981512834,
+      "n": 4
+    },
+    "MRR": {
+      "mean": 1.0,
+      "median": 1.0,
+      "std": 0.0,
+      "n": 5
+    }
+  },
+  "per_user": [
+    {
+      "user_id": 1,
+      "skill_count": 0,
+      "labeled_count": 6,
+      "relevant_count": 3,
+      "ranks_labeled": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "complete_top_1": true,
+      "complete_top_5": false,
+      "complete_top_10": false,
+      "P@1": 0.0,
+      "P@5": null,
+      "P@10": null,
+      "AP@5": null,
+      "AP@10": null,
+      "nDCG@5": null,
+      "nDCG@10": null,
+      "MRR": null,
+      "data_quality_flags": [
+        "incomplete labeling: 6/10 recommendations labeled",
+        "no recorded user skills"
+      ]
+    },
+    {
+      "user_id": 4,
+      "skill_count": 10,
+      "labeled_count": 10,
+      "relevant_count": 10,
+      "ranks_labeled": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "complete_top_1": true,
+      "complete_top_5": true,
+      "complete_top_10": true,
+      "P@1": 1.0,
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "AP@5": 1.0,
+      "AP@10": 1.0,
+      "nDCG@5": 1.0,
+      "nDCG@10": 1.0,
+      "MRR": 1.0,
+      "data_quality_flags": [
+        "all labeled recommendations marked relevant"
+      ]
+    },
+    {
+      "user_id": 5,
+      "skill_count": 10,
+      "labeled_count": 10,
+      "relevant_count": 10,
+      "ranks_labeled": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "complete_top_1": true,
+      "complete_top_5": true,
+      "complete_top_10": true,
+      "P@1": 1.0,
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "AP@5": 1.0,
+      "AP@10": 1.0,
+      "nDCG@5": 1.0,
+      "nDCG@10": 1.0,
+      "MRR": 1.0,
+      "data_quality_flags": [
+        "all labeled recommendations marked relevant"
+      ]
+    },
+    {
+      "user_id": 3,
+      "skill_count": 1,
+      "labeled_count": 9,
+      "relevant_count": 9,
+      "ranks_labeled": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "complete_top_1": true,
+      "complete_top_5": true,
+      "complete_top_10": false,
+      "P@1": 1.0,
+      "P@5": 1.0,
+      "P@10": null,
+      "AP@5": 1.0,
+      "AP@10": null,
+      "nDCG@5": 1.0,
+      "nDCG@10": null,
+      "MRR": 1.0,
+      "data_quality_flags": [
+        "incomplete labeling: 9/10 recommendations labeled",
+        "all labeled recommendations marked relevant"
+      ]
+    },
+    {
+      "user_id": 9,
+      "skill_count": 0,
+      "labeled_count": 10,
+      "relevant_count": 10,
+      "ranks_labeled": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "complete_top_1": true,
+      "complete_top_5": true,
+      "complete_top_10": true,
+      "P@1": 1.0,
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "AP@5": 1.0,
+      "AP@10": 1.0,
+      "nDCG@5": 1.0,
+      "nDCG@10": 1.0,
+      "MRR": 1.0,
+      "data_quality_flags": [
+        "no recorded user skills",
+        "all labeled recommendations marked relevant"
+      ]
+    },
+    {
+      "user_id": 2,
+      "skill_count": 15,
+      "labeled_count": 10,
+      "relevant_count": 7,
+      "ranks_labeled": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "complete_top_1": true,
+      "complete_top_5": true,
+      "complete_top_10": true,
+      "P@1": 1.0,
+      "P@5": 0.8,
+      "P@10": 0.7,
+      "AP@5": 0.8875,
+      "AP@10": 0.8736394557823128,
+      "nDCG@5": 0.9558295932317544,
+      "nDCG@10": 0.9492756620369743,
+      "MRR": 1.0,
+      "data_quality_flags": []
+    }
+  ],
+  "data_quality_flags": [
+    "At least one evaluated user has no recorded skills.",
+    "Some recommendation ranks were skipped and therefore remain unknown.",
+    "Small human-evaluation sample; results should be treated as descriptive."
+  ]
+}

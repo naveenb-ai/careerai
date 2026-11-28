@@ -1,0 +1,354 @@
+{
+  "generated_at": "2026-09-21T07:37:42Z",
+  "dataset": {
+    "total_users": 7,
+    "users_with_resume": 6,
+    "users_with_embedding": 6,
+    "users_with_skills": 4,
+    "users_with_recommendations": 6,
+    "users_with_applications": 3,
+    "users_with_interaction_events": 5,
+    "total_internships": 655,
+    "active_internships": 655,
+    "internships_with_embeddings": 655,
+    "active_internships_with_embeddings": 655,
+    "total_interaction_events": 209,
+    "total_applications": 13
+  },
+  "recommendation_execution": {
+    "users_evaluated": 6,
+    "successful_runs": 6,
+    "failed_runs": 0,
+    "avg_recs_returned": 20,
+    "per_user_summary": [
+      {
+        "user_id": 1,
+        "recommendation_count": 20,
+        "top5_internship_ids": [
+          498,
+          494,
+          536,
+          233,
+          450
+        ],
+        "top5_match_percentages": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "top5_similarity_scores": [
+          0.4618,
+          0.4237,
+          0.4013,
+          0.358,
+          0.3425
+        ],
+        "has_ranking_scores": true,
+        "latency_seconds": {
+          "n": 3,
+          "mean": 3.599,
+          "median": 0.6505,
+          "p95": 8.6794,
+          "min": 0.5751,
+          "max": 9.5715
+        }
+      },
+      {
+        "user_id": 4,
+        "recommendation_count": 20,
+        "top5_internship_ids": [
+          434,
+          519,
+          50,
+          396,
+          27
+        ],
+        "top5_match_percentages": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "top5_similarity_scores": [
+          0.3594,
+          0.2854,
+          0.2699,
+          0.2559,
+          0.2543
+        ],
+        "has_ranking_scores": true,
+        "latency_seconds": {
+          "n": 3,
+          "mean": 4.1693,
+          "median": 1.8034,
+          "p95": 8.2011,
+          "min": 1.7927,
+          "max": 8.9119
+        }
+      },
+      {
+        "user_id": 5,
+        "recommendation_count": 20,
+        "top5_internship_ids": [
+          434,
+          519,
+          50,
+          396,
+          27
+        ],
+        "top5_match_percentages": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "top5_similarity_scores": [
+          0.3594,
+          0.2854,
+          0.2699,
+          0.2559,
+          0.2543
+        ],
+        "has_ranking_scores": true,
+        "latency_seconds": {
+          "n": 3,
+          "mean": 1.845,
+          "median": 1.8246,
+          "p95": 1.9243,
+          "min": 1.7749,
+          "max": 1.9354
+        }
+      },
+      {
+        "user_id": 3,
+        "recommendation_count": 20,
+        "top5_internship_ids": [
+          519,
+          27,
+          148,
+          51,
+          149
+        ],
+        "top5_match_percentages": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "top5_similarity_scores": [
+          0.5871,
+          0.3973,
+          0.3838,
+          0.3828,
+          0.3699
+        ],
+        "has_ranking_scores": true,
+        "latency_seconds": {
+          "n": 3,
+          "mean": 0.7359,
+          "median": 0.7285,
+          "p95": 0.7656,
+          "min": 0.7094,
+          "max": 0.7697
+        }
+      },
+      {
+        "user_id": 9,
+        "recommendation_count": 20,
+        "top5_internship_ids": [
+          426,
+          439,
+          420,
+          610,
+          440
+        ],
+        "top5_match_percentages": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "top5_similarity_scores": [
+          0.753,
+          0.7345,
+          0.7326,
+          0.7318,
+          0.7125
+        ],
+        "has_ranking_scores": true,
+        "latency_seconds": {
+          "n": 3,
+          "mean": 0.5502,
+          "median": 0.5501,
+          "p95": 0.5543,
+          "min": 0.5458,
+          "max": 0.5548
+        }
+      },
+      {
+        "user_id": 2,
+        "recommendation_count": 20,
+        "top5_internship_ids": [
+          99,
+          27,
+          375,
+          50,
+          149
+        ],
+        "top5_match_percentages": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "top5_similarity_scores": [
+          0.4292,
+          0.3781,
+          0.5082,
+          0.3692,
+          0.3665
+        ],
+        "has_ranking_scores": true,
+        "latency_seconds": {
+          "n": 3,
+          "mean": 2.1981,
+          "median": 2.2046,
+          "p95": 2.2244,
+          "min": 2.1631,
+          "max": 2.2266
+        }
+      }
+    ]
+  },
+  "latency_seconds": {
+    "measurement_notes": "time.perf_counter() wall-clock time of RecommendationEngine.get_recommendations(). Includes DB retrieval, pgvector similarity query, skill scoring, behavior profile, and result ranking. EXCLUDES Groq LLM explanation calls (those fire only on explicit /explain endpoint, not on list retrieval).",
+    "n": 18,
+    "mean": 2.1829,
+    "median": 1.7838,
+    "p95": 9.0109,
+    "min": 0.5458,
+    "max": 9.5715
+  },
+  "relevance_signals": [
+    {
+      "signal": "applications (status=applied/interview/offer)",
+      "total_records": 5,
+      "distinct_users": 1,
+      "can_serve_as_relevance": true,
+      "confidence": "MEDIUM",
+      "limitations": "Application = relevance: a user applies to an internship they matched with CareerAI, but also to internships found externally. Cannot distinguish CareerAI-driven applications from external ones without a session link. Still the strongest available signal: completing an application implies genuine interest, stronger than a save or a view."
+    },
+    {
+      "signal": "saved internships (status=saved)",
+      "total_records": 4,
+      "distinct_users": 3,
+      "can_serve_as_relevance": false,
+      "confidence": "LOW-MEDIUM",
+      "limitations": "Saving an internship expresses interest but does not confirm relevance or fit. A user may save to compare later, or may save an internship they later decide is irrelevant. Weaker signal than an application."
+    },
+    {
+      "signal": "interaction_event: job_viewed",
+      "total_records": 11,
+      "distinct_users": 3,
+      "can_serve_as_relevance": false,
+      "confidence": "VERY LOW",
+      "limitations": "View is an exposure event, not a relevance judgment. A user may view a recommendation precisely because it looks wrong."
+    },
+    {
+      "signal": "interaction_event: job_clicked",
+      "total_records": 9,
+      "distinct_users": 3,
+      "can_serve_as_relevance": false,
+      "confidence": "LOW",
+      "limitations": "Click-through indicates attention, not suitability. CTR is a noisy proxy for relevance."
+    },
+    {
+      "signal": "interaction_event: job_saved",
+      "total_records": 6,
+      "distinct_users": 3,
+      "can_serve_as_relevance": false,
+      "confidence": "LOW-MEDIUM",
+      "limitations": "Same as application saved above; captured through interaction events as well as the applications table."
+    },
+    {
+      "signal": "interaction_event: job_applied",
+      "total_records": 10,
+      "distinct_users": 3,
+      "can_serve_as_relevance": false,
+      "confidence": "MEDIUM",
+      "limitations": "Same as applied status; logged here when user uses the in-app apply button. Stronger than save, weaker than confirmed external application."
+    },
+    {
+      "signal": "interaction_event: job_dismissed",
+      "total_records": 7,
+      "distinct_users": 3,
+      "can_serve_as_relevance": false,
+      "confidence": "NEGATIVE",
+      "limitations": "Dismissal is a NEGATIVE relevance signal ? the user explicitly rejected the internship. Useful as a negative example, not a positive relevance label."
+    },
+    {
+      "signal": "existing recommendation rows (match_percentage)",
+      "total_records": 349,
+      "distinct_users": null,
+      "can_serve_as_relevance": false,
+      "confidence": "NOT APPLICABLE",
+      "limitations": "Recommendation rows are the OUTPUT of the system being evaluated. Using them as relevance ground truth would mean evaluating whether CareerAI recommends what CareerAI recommends ? circular, invalid."
+    }
+  ],
+  "ranking_metrics": {
+    "status": "COMPUTED-IMPLICIT",
+    "relevance_definition": "internships with application status in (applied, interview, offer)",
+    "ground_truth_source": "applications table ? implicit, NOT human-judged",
+    "eval_users": 1,
+    "successful_cases": 1,
+    "failed_cases": 0,
+    "precision_at_5": 0.2,
+    "recall_at_5": 0.2,
+    "map_at_5": 0.05,
+    "cases": [
+      {
+        "user_id": 2,
+        "status": "success",
+        "relevant_count": 5,
+        "relevant_ids": [
+          "209",
+          "50",
+          "59",
+          "621",
+          "92"
+        ],
+        "top5_recommended": [
+          "99",
+          "27",
+          "375",
+          "50",
+          "149"
+        ],
+        "hits_at_5": 1,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.2,
+        "ap_at_5": 0.05
+      }
+    ],
+    "reason": "Calculated from implicit relevance labels. Must be disclosed in paper."
+  },
+  "skill_extraction": {
+    "status": "VERIFIED",
+    "source_file": "eval_llm_v5_20260722T154248Z.json",
+    "extractor": "llm_v5",
+    "n_cases": 24,
+    "n_thin": 2,
+    "macro_precision": 0.968,
+    "macro_recall": 0.901,
+    "macro_f1": 0.93,
+    "thin_clean_rate": 1.0
+  },
+  "candidate_file": "D:\\PROJECTS\\ai-internship-system\\backend\\data\\recommendation_evaluation_candidates.json"
+}

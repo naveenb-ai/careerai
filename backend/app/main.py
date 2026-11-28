@@ -2,12 +2,18 @@ import os
 import threading
 import subprocess
 import sys
-from fastapi import FastAPI, Depends
+
+from app.config import get_allowed_origins, settings, validate_security_configuration, should_run_create_all
+
+# Validate beta/production security configuration before importing app.database.
+# app.database constructs the SQLAlchemy engine at module import time.
+validate_security_configuration()
+
+from fastapi import Depends, FastAPI, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from app.database import get_db
-from app.config import settings
 from app.database import Base, engine
 from app.services import scraper_scheduler
 
@@ -20,6 +26,7 @@ from app.routes.applications import router as applications_router
 from app.routes.bolt import router as bolt_router
 from app.routes.career import router as career_router
 from app.routes.drafts import router as drafts_router
+from app.routes.interactions import router as interactions_router
 from app.routes.internships import router as internships_router
 from app.routes.notifications import router as notifications_router
 from app.routes.recommendations import router as recommendations_router
@@ -29,15 +36,14 @@ from app.routes.resume_agent import router as resume_agent_router
 from app.routes.interview import router as interview_router
 from app.routes.linkedin import router as linkedin_router
 
-Base.metadata.create_all(bind=engine)
+# Run create_all() only in development. In production, rely on Alembic migrations.
+# This prevents unintended schema mutations on every startup in production.
+if should_run_create_all():
+    Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="AI Career Platform", version="1.0.0")
 
-allowed_origins = [
-    settings.FRONTEND_URL,
-    "http://localhost:5173",
-    "http://localhost:3000",
-]
+allowed_origins = get_allowed_origins()
 
 app.add_middleware(
     CORSMiddleware,
@@ -56,6 +62,7 @@ app.include_router(bolt_router, prefix="/api")
 app.include_router(agent_router, prefix="/api")
 app.include_router(applications_router, prefix="/api")
 app.include_router(drafts_router, prefix="/api")
+app.include_router(interactions_router, prefix="/api")
 app.include_router(resume_router, prefix="/api")
 app.include_router(resume_analysis_router, prefix="/api")
 app.include_router(resume_agent_router, prefix="/api")
@@ -134,14 +141,19 @@ async def startup_event():
 
 
 @app.get("/health")
-def health_check(db: Session = Depends(get_db)):
+def health_check(response: Response, db: Session = Depends(get_db)):
+    """Report readiness based on the required database dependency."""
     try:
         db.execute(text("SELECT 1"))
         db_status = "connected"
+        app_status = "healthy"
     except Exception:
         db_status = "disconnected"
+        app_status = "unhealthy"
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
 
-    # Include model status in health check so you can verify it loaded
+    # Include model status in health check so you can verify it loaded.
+    # It is loaded lazily and therefore does not determine readiness.
     try:
         from app.services.embedding_service import _model
         model_status = "loaded" if _model is not None else "not_loaded"
@@ -150,7 +162,7 @@ def health_check(db: Session = Depends(get_db)):
 
     sched_status = scraper_scheduler.get_status()
     return {
-        "status": "healthy",
+        "status": app_status,
         "database": db_status,
         "embedding_model": model_status,
         "scheduler": {

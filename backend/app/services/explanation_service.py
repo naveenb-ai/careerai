@@ -268,7 +268,7 @@ def _call_llm(
 
     try:
         response = client.chat.completions.create(
-            model=getattr(settings, "LLM_EXPLANATION_MODEL", "llama-3.1-8b-instant"),
+            model=getattr(settings, "LLM_EXPLANATION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
             messages=[
                 {"role": "system", "content": _SYSTEM_PROMPT},
                 {"role": "user", "content": _USER_PROMPT_TEMPLATE.format(payload=payload)},

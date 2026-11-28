@@ -1,0 +1,372 @@
+{
+  "profiles": [
+    {
+      "id": "A1",
+      "name": "Fresh React Developer",
+      "skills": ["React", "JavaScript", "HTML", "CSS", "Node.js", "MongoDB"],
+      "domain": "Web Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Recent graduate with React internship experience. Built 3 projects using React, Node.js, and MongoDB."
+    },
+    {
+      "id": "A2",
+      "name": "Full Stack Django + React",
+      "skills": ["Python", "Django", "React", "PostgreSQL", "REST APIs", "Git", "Docker"],
+      "domain": "Web Development",
+      "seniority": "Mid",
+      "experience_years": 1.5,
+      "description": "Full stack developer with 2 internships. Built e-commerce platform with Django REST API and React frontend."
+    },
+    {
+      "id": "A3",
+      "name": "Frontend Specialist (Vue/React)",
+      "skills": ["React.js", "Vue.js", "TypeScript", "Tailwind CSS", "Figma"],
+      "domain": "Web Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Frontend-focused developer with 1 internship and 2 UI/UX projects. Strong design-to-code workflow."
+    },
+    {
+      "id": "A4",
+      "name": "MERN Stack Developer",
+      "skills": ["MongoDB", "Express", "React", "Node.js", "JavaScript", "REST API", "JWT"],
+      "domain": "Web Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "MERN stack developer with 1 internship and 3 full-stack projects. Authentication with JWT."
+    },
+    {
+      "id": "A5",
+      "name": "PHP/Laravel Developer",
+      "skills": ["PHP", "Laravel", "MySQL", "JavaScript", "jQuery", "Bootstrap"],
+      "domain": "Web Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Laravel developer with 1 internship at startup. Built 2 client projects with MySQL and Blade templates."
+    },
+    {
+      "id": "A6",
+      "name": "Angular + .NET Developer",
+      "skills": ["Angular", "C#", ".NET Core", "SQL Server", "Entity Framework"],
+      "domain": "Web Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Angular and .NET developer with 1 internship and 1 co-op. Enterprise application experience."
+    },
+    {
+      "id": "A7",
+      "name": "WordPress/Shopify Developer",
+      "skills": ["WordPress", "PHP", "MySQL", "Shopify", "Liquid", "WooCommerce"],
+      "domain": "Web Development",
+      "seniority": "Entry",
+      "experience_years": 0.5,
+      "description": "Freelance WordPress/Shopify developer with 6 months experience. Delivered 2 client e-commerce sites."
+    },
+    {
+      "id": "B1",
+      "name": "Python Data Analyst",
+      "skills": ["Python", "Pandas", "NumPy", "Excel", "SQL", "Tableau", "PowerBI"],
+      "domain": "Data Science",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Data analyst intern with 1 internship. Built 2 dashboard projects with Tableau and PowerBI."
+    },
+    {
+      "id": "B2",
+      "name": "Machine Learning Engineer",
+      "skills": ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "SQL", "Git"],
+      "domain": "Data Science",
+      "seniority": "Mid",
+      "experience_years": 2,
+      "description": "ML engineer with 1 ML internship. Built 3 ML projects: classification, regression, and clustering."
+    },
+    {
+      "id": "B3",
+      "name": "Data Science Fresher",
+      "skills": ["Python", "Machine Learning", "Pandas", "SQL", "Excel"],
+      "domain": "Data Science",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Recent graduate with 2 academic ML projects. No internship yet. Strong theoretical foundation."
+    },
+    {
+      "id": "B4",
+      "name": "NLP Specialist",
+      "skills": ["Python", "NLTK", "Spacy", "Transformers", "BERT", "PyTorch", "Git"],
+      "domain": "Data Science",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "NLP-focused developer with 1 research project and 1 internship. Experience with transformer models."
+    },
+    {
+      "id": "B5",
+      "name": "Business Intelligence Analyst",
+      "skills": ["SQL", "PowerBI", "Tableau", "Python", "DAX", "Data Modeling"],
+      "domain": "Data Science",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "BI analyst with 1 internship in analytics team. Built dashboards and data models for reporting."
+    },
+    {
+      "id": "B6",
+      "name": "Big Data Engineer",
+      "skills": ["Apache Spark", "Hadoop", "Python", "Scala", "SQL", "Kafka", "Airflow"],
+      "domain": "Data Science",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Data engineering intern with 1 internship. Built ETL pipelines with Spark and Kafka."
+    },
+    {
+      "id": "B7",
+      "name": "Statistical Analyst / R",
+      "skills": ["R", "Statistics", "SPSS", "Python", "Data Visualization", "SQL"],
+      "domain": "Data Science",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Research assistantship with 2 academic projects. Strong statistical modeling background."
+    },
+    {
+      "id": "C1",
+      "name": "AWS Cloud Practitioner",
+      "skills": ["AWS", "EC2", "S3", "Lambda", "Docker", "Linux", "Python scripting"],
+      "domain": "DevOps/Cloud",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Cloud intern with AWS experience. Deployed 2 applications on EC2 with Lambda functions."
+    },
+    {
+      "id": "C2",
+      "name": "Docker + Kubernetes Engineer",
+      "skills": ["Docker", "Kubernetes", "Jenkins", "CI/CD", "Git", "Linux", "Bash"],
+      "domain": "DevOps/Cloud",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "DevOps intern with containerization experience. Built automated deployment pipeline for 3 projects."
+    },
+    {
+      "id": "C3",
+      "name": "Azure Cloud Developer",
+      "skills": ["Microsoft Azure", ".NET", "SQL Server", "Docker", "DevOps", "PowerShell"],
+      "domain": "DevOps/Cloud",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Azure-focused developer with 1 internship at IT services company. Infrastructure as code basics."
+    },
+    {
+      "id": "C4",
+      "name": "Site Reliability Engineer (SRE)",
+      "skills": ["Linux", "Python", "Prometheus", "Grafana", "Docker", "Terraform", "Ansible"],
+      "domain": "DevOps/Cloud",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "SRE intern with monitoring system project. Prometheus/Grafana stack and infrastructure automation."
+    },
+    {
+      "id": "C5",
+      "name": "Jenkins/GitHub Actions Engineer",
+      "skills": ["CI/CD", "Jenkins", "GitHub Actions", "Docker", "Git", "Shell scripting"],
+      "domain": "DevOps/Cloud",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "CI/CD specialist with 1 internship. Set up pipelines for 3 microservice projects."
+    },
+    {
+      "id": "C6",
+      "name": "Infrastructure as Code Specialist",
+      "skills": ["Terraform", "Ansible", "CloudFormation", "AWS", "Python", "Docker"],
+      "domain": "DevOps/Cloud",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Cloud infrastructure intern with IaC focus. Managed AWS resources with Terraform and CloudFormation."
+    },
+    {
+      "id": "D1",
+      "name": "Android (Kotlin) Developer",
+      "skills": ["Kotlin", "Android Studio", "Java", "Firebase", "REST APIs", "MVVM"],
+      "domain": "Mobile Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Android developer with 1 internship. Published 2 apps on Play Store with MVVM architecture."
+    },
+    {
+      "id": "D2",
+      "name": "Flutter Developer",
+      "skills": ["Flutter", "Dart", "Firebase", "REST APIs", "Provider", "Riverpod"],
+      "domain": "Mobile Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Flutter developer with 1 internship. Built 3 cross-platform apps with Firebase backend."
+    },
+    {
+      "id": "D3",
+      "name": "iOS (Swift) Developer",
+      "skills": ["Swift", "Xcode", "SwiftUI", "CoreData", "REST APIs", "UIKit"],
+      "domain": "Mobile Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "iOS developer with 1 internship. Published 2 apps on App Store using SwiftUI and CoreData."
+    },
+    {
+      "id": "D4",
+      "name": "React Native Developer",
+      "skills": ["React Native", "JavaScript", "TypeScript", "Redux", "Firebase", "REST"],
+      "domain": "Mobile Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "React Native developer with 1 internship at startup. Built 2 production mobile apps."
+    },
+    {
+      "id": "D5",
+      "name": "Android (Java) Developer",
+      "skills": ["Java", "Android", "XML", "Firebase", "SQLite", "Gradle"],
+      "domain": "Mobile Development",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Traditional Android Java developer with 1 internship and 1 academic project."
+    },
+    {
+      "id": "D6",
+      "name": "Cross-Platform Mobile Dev",
+      "skills": ["Flutter", "Dart", "Firebase", "Node.js", "MongoDB", "REST APIs"],
+      "domain": "Mobile Development",
+      "seniority": "Entry",
+      "experience_years": 0.5,
+      "description": "Freelance mobile developer with 6 months experience. Delivered 3 full-stack Flutter apps."
+    },
+    {
+      "id": "E1",
+      "name": "Deep Learning Engineer",
+      "skills": ["Python", "PyTorch", "TensorFlow", "CNN", "RNN", "Computer Vision"],
+      "domain": "Machine Learning",
+      "seniority": "Mid",
+      "experience_years": 2,
+      "description": "DL researcher with 1 ML research internship. 2 DL projects: image classification and object detection."
+    },
+    {
+      "id": "E2",
+      "name": "AI/ML Fresher",
+      "skills": ["Python", "Machine Learning", "Scikit-learn", "Pandas", "NumPy"],
+      "domain": "Machine Learning",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Recent graduate with 2 academic ML projects. No internship yet. Strong ML fundamentals."
+    },
+    {
+      "id": "E3",
+      "name": "Computer Vision Engineer",
+      "skills": ["OpenCV", "Python", "PyTorch", "YOLO", "Image Processing", "CUDA"],
+      "domain": "Machine Learning",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "CV engineer with 1 research project on object detection. 1 internship in CV team."
+    },
+    {
+      "id": "E4",
+      "name": "Data Engineer + ML",
+      "skills": ["Python", "Apache Spark", "SQL", "Airflow", "MLflow", "Docker"],
+      "domain": "Machine Learning",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Data engineering intern who built ML pipeline. MLOps basics with MLflow and Airflow."
+    },
+    {
+      "id": "E5",
+      "name": "ML Ops Engineer",
+      "skills": ["Kubernetes", "Docker", "MLflow", "Kubeflow", "Python", "TensorFlow Serving"],
+      "domain": "Machine Learning",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "MLOps intern with production deployment experience. Deployed ML models with TF Serving."
+    },
+    {
+      "id": "E6",
+      "name": "Research-Oriented ML",
+      "skills": ["Python", "PyTorch", "Research Papers", "LaTeX", "Git", "Math"],
+      "domain": "Machine Learning",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Research assistant with 1 published paper. Strong mathematical ML background. 2 research projects."
+    },
+    {
+      "id": "E7",
+      "name": "Applied ML Developer",
+      "skills": ["Python", "Scikit-learn", "XGBoost", "FastAPI", "PostgreSQL", "Docker"],
+      "domain": "Machine Learning",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Applied ML intern building models for business use cases. 2 projects with FastAPI deployment."
+    },
+    {
+      "id": "F1",
+      "name": "Java Spring Boot Developer",
+      "skills": ["Java", "Spring Boot", "Hibernate", "MySQL", "REST APIs", "Docker"],
+      "domain": "Backend Engineering",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Spring Boot developer with 1 backend internship. Built 2 REST API projects with MySQL."
+    },
+    {
+      "id": "F2",
+      "name": "Node.js Backend Developer",
+      "skills": ["Node.js", "Express", "MongoDB", "PostgreSQL", "REST APIs", "JWT", "Docker"],
+      "domain": "Backend Engineering",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Node.js developer with 1 full-stack internship. Built 3 API projects with authentication."
+    },
+    {
+      "id": "F3",
+      "name": "Go (Golang) Developer",
+      "skills": ["Go", "PostgreSQL", "Redis", "Docker", "gRPC", "Microservices"],
+      "domain": "Backend Engineering",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Golang developer with 1 backend internship. Built microservices with gRPC and PostgreSQL."
+    },
+    {
+      "id": "F4",
+      "name": "Python FastAPI Developer",
+      "skills": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Docker", "JWT"],
+      "domain": "Backend Engineering",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "FastAPI developer with 1 internship at startup. Built 2 production APIs with async patterns."
+    },
+    {
+      "id": "F5",
+      "name": "C# .NET Core Developer",
+      "skills": ["C#", ".NET Core", "ASP.NET", "SQL Server", "Entity Framework", "Web API"],
+      "domain": "Backend Engineering",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": ".NET Core developer with 1 internship. Built enterprise-grade Web APIs with EF Core."
+    },
+    {
+      "id": "F6",
+      "name": "Ruby on Rails Developer",
+      "skills": ["Ruby", "Rails", "PostgreSQL", "REST APIs", "Heroku", "RSpec"],
+      "domain": "Backend Engineering",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Rails developer with 1 internship. Built 2 Rails applications with PostgreSQL and testing."
+    },
+    {
+      "id": "F7",
+      "name": "Microservices Architect (Junior)",
+      "skills": ["Docker", "Kubernetes", "Spring Boot", "Node.js", "Message Queues", "REST"],
+      "domain": "Backend Engineering",
+      "seniority": "Entry",
+      "experience_years": 0,
+      "description": "Junior microservices developer with 1 internship. Worked on distributed system with message queues."
+    }
+  ],
+  "metadata": {
+    "total_profiles": 40,
+    "domains": ["Web Development", "Data Science", "DevOps/Cloud", "Mobile Development", "Machine Learning", "Backend Engineering"],
+    "seniority_distribution": {"Entry": 33, "Mid": 7},
+    "avg_skills_per_profile": 6.8,
+    "generated_for": "CareerAI paper revision - N=40 synthetic evaluation benchmark",
+    "note": "Profiles are synthetic but designed to reflect real-world resume patterns across technical domains. Each profile can be converted to a query vector using the existing embedding pipeline."
+  }
+}

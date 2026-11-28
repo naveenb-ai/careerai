@@ -118,7 +118,7 @@ class OrchestratorRunner:
     def _call_llm(self, state: dict, trigger: str) -> dict:
         try:
             response = self.client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model=getattr(settings, "LLM_DEFAULT_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
                 messages=[
                     {"role": "system", "content": ORCHESTRATOR_SYSTEM_PROMPT},
                     {"role": "user", "content": f"Trigger: {trigger}\nCurrent state: {json.dumps(state, default=str)}"},
