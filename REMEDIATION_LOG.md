@@ -34,3 +34,17 @@ These were reported as done in a single batch without diffs or test evidence and
 - Every claimed fix needs: a diff, test output (real, executed, pasted raw), and where applicable a before/after comparison using real data, not synthetic examples alone.
 - Flag any change that affects data already in the database (e.g. skill taxonomy change affecting cached recommendations) rather than assuming new code alone fixes historical data.
 - Do not guess or default values when parsing fails — null is always safer than wrong data, consistent with Step 3's approach.
+
+## Post-remediation fix: Alembic migration branch divergence
+- Discovered when the running app threw UndefinedColumn errors for processing_failed/failure_detail despite the migration file existing and being committed.
+- Root cause: migrations 015→016 and 017→018 were written by different sessions, both branching off migration 014 independently, creating two divergent heads. Neither 016 nor 018 had ever actually been applied to the real database — only their files existed.
+- Fix: manually authored a merge migration (019_merge_heads.py) with down_revision as a tuple of both heads, since `alembic merge`'s auto-generator failed (missing alembic/script.py.mako template).
+- Lesson: any session adding a migration must run `alembic heads` first to confirm a single head before setting down_revision. Also: a migration file existing and being tested is not the same as it being applied to the actual running database — always confirm with `alembic current` after adding one.
+- Separate, pre-existing, unrelated issue noted but not fixed: `users.id` (integer) being compared against a string JWT subject causes an intermittent `operator does not exist` error in get_current_user — needs investigation later.
+
+## Update: integer/varchar auth bug (previously logged as "pre-existing, unrelated")
+- Root cause confirmed: get_current_user in dependencies.py compared User.id (integer) against the JWT "sub" claim (always a string), causing UndefinedFunction errors.
+- This was NOT a separate cosmetic bug — it was the actual root cause of the Playwright UI audit's "P0 #1 CORS failure" on /api/applications. The exception escaped before FastAPI's CORS middleware could attach headers, making a 500 look like a CORS block in the browser.
+- Fix: cast to int(user_id) before the query, with try/except for malformed tokens falling back to 401 instead of 500.
+- Verified live: /api/applications returns 200 with real data and correct CORS headers post-fix.
+- Lesson: a browser "CORS error" with no visible network 4xx/5xx is often a masked 500 from an exception thrown before CORS headers attach — check the server's own logs before touching CORS config.

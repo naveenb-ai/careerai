@@ -1,0 +1,838 @@
+{
+  "login": {
+    "console": [
+      {
+        "type": "error",
+        "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_FAILED"
+      }
+    ],
+    "network": [
+      {
+        "url": "API/api/auth/login",
+        "method": "POST",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwiZXhwIjoxNzk2MDQyMjIyLCJ0eXBlIjoiYWNjZXNzIn0.HBO7IFJVpxyUqI9Zc-y8Ms4nNzQrTvRJCoQGAGQjz3w\",\"token_type\":\"bearer\",\"user\":{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}}"
+      },
+      {
+        "url": "API/api/auth/me",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+      },
+      {
+        "url": "API/api/notifications",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+      },
+      {
+        "url": "API/api/auth/me",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+      },
+      {
+        "url": "API/api/resumes/me",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"file_name\":\"06_ml_project_heavy.pdf\",\"file_url\":\"https://rlbkraahgpkcrrgsupeu.supabase.co/storage/v1/object/sign/resumes/2/fe813688-359b-4cff-b163-521d2425a698_06_ml_project_heavy.pdf?token=eyJraWQiOiJiMGE1OTg2OS00MTZhLTQ5MDMtYTdmYS1hOWU2MzNiZTIzMGIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJyZXN1bWVzLzIvZmU4MTM2ODgtMzU5Yi00Y2ZmLWIxNjMtNTIxZDI0MjVhNjk4XzA2X21sX3Byb2plY3RfaGVhdnkucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk1NTgzNCwiZXhwIjoxNzk1OTU5NDM0fQ.NLHm9vRuWjua1zoBATTk9aFWCiVudO9BVQgdaC4zd8w\",\"file_size\":3524,\"file_type\":\"pdf\",\"uploaded_at\":\"2026-03-10T16:41:45.142280+05:30\"}"
+      },
+      {
+        "url": "API/api/resume/career-analysis",
+        "method": "POST",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"target_role\":\"Software Engineer\",\"confidence\":0,\"reasoning\":\"Unable to analyse resume at this time.\",\"match_score\":0,\"level\":\"Fresher\",\"role_analysis\":\"\",\"readiness_score\":0,\"readiness_summary\":\"\",\"present_skills\":[],\"missing_skills\":[],\"missing_skills_detailed\":[],\"missing_experience\":[],\"recommended_projects\":[],\"action_plan\":[],\"career_guidance\":\"\",\"resume_improvements\":[],\"_error\":true}"
+      }
+    ],
+    "finalUrl": "http://localhost:5173/",
+    "loginOk": true,
+    "storage": {
+      "keys": [
+        "token",
+        "user"
+      ],
+      "hasToken": true
+    }
+  },
+  "routes": {
+    "Dashboard": {
+      "finalUrl": "http://localhost:5173/",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nWelcome back, John! 👋\n\nHere's what's happening with your career journey\n\nApplications Sent\n\n0\n\nfrom last month\n\nInterviews Scheduled\n\n0\n\nfrom last month\n\nOffers Received\n\n0\n\nfrom last month\n\nResponse Rate\n\n0%\n\nfrom last month\n\nApplication Trends\n\nApplication data is unavailable right now.\n\nApplication Status\nApplied\nInterview\nOffer\nRejected\nResume Skills\n\nNot enough data yet. Analyze a resume to see your skills.\n\nRecent Activity\n\nNo recent activity yet.\n\nQuick Actions\nAnalyze Resume\nFind Internships\nPractice Interview",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 8,
+      "inputs": 1,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/resumes/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"file_name\":\"06_ml_project_heavy.pdf\",\"file_url\":\"https://rlbkraahgpkcrrgsupeu.supabase.co/storage/v1/object/sign/resumes/2/fe813688-359b-4cff-b163-521d2425a698_06_ml_project_heavy.pdf?token=eyJraWQiOiJiMGE1OTg2OS00MTZhLTQ5MDMtYTdmYS1hOWU2MzNiZTIzMGIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJyZXN1bWVzLzIvZmU4MTM2ODgtMzU5Yi00Y2ZmLWIxNjMtNTIxZDI0MjVhNjk4XzA2X21sX3Byb2plY3RfaGVhdnkucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk1NTgzNywiZXhwIjoxNzk1OTU5NDM3fQ.nV8_E5_3mo_7THpLQ7LhAFW8sN_-aYEVTqsriolwdlM\",\"file_size\":3524,\"file_type\":\"pdf\",\"uploaded_at\":\"2026-03-10T16:41:45.142280+05:30\"}"
+        },
+        {
+          "url": "API/api/resume/career-analysis",
+          "method": "POST",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"target_role\":\"Software Engineer\",\"confidence\":0,\"reasoning\":\"Unable to analyse resume at this time.\",\"match_score\":0,\"level\":\"Fresher\",\"role_analysis\":\"\",\"readiness_score\":0,\"readiness_summary\":\"\",\"present_skills\":[],\"missing_skills\":[],\"missing_skills_detailed\":[],\"missing_experience\":[],\"recommended_projects\":[],\"action_plan\":[],\"career_guidance\":\"\",\"resume_improvements\":[],\"_error\":true}"
+        },
+        {
+          "url": "API/api/resumes/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"file_name\":\"06_ml_project_heavy.pdf\",\"file_url\":\"https://rlbkraahgpkcrrgsupeu.supabase.co/storage/v1/object/sign/resumes/2/fe813688-359b-4cff-b163-521d2425a698_06_ml_project_heavy.pdf?token=eyJraWQiOiJiMGE1OTg2OS00MTZhLTQ5MDMtYTdmYS1hOWU2MzNiZTIzMGIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJyZXN1bWVzLzIvZmU4MTM2ODgtMzU5Yi00Y2ZmLWIxNjMtNTIxZDI0MjVhNjk4XzA2X21sX3Byb2plY3RfaGVhdnkucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk1NTgzOCwiZXhwIjoxNzk1OTU5NDM4fQ._oX_guZM5EY5JStW0PZrZ0hsJ4mf6ufN_8ZBLMjh7TI\",\"file_size\":3524,\"file_type\":\"pdf\",\"uploaded_at\":\"2026-03-10T16:41:45.142280+05:30\"}"
+        },
+        {
+          "url": "API/api/resume/career-analysis",
+          "method": "POST",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"target_role\":\"Software Engineer\",\"confidence\":0,\"reasoning\":\"Unable to analyse resume at this time.\",\"match_score\":0,\"level\":\"Fresher\",\"role_analysis\":\"\",\"readiness_score\":0,\"readiness_summary\":\"\",\"present_skills\":[],\"missing_skills\":[],\"missing_skills_detailed\":[],\"missing_experience\":[],\"recommended_projects\":[],\"action_plan\":[],\"career_guidance\":\"\",\"resume_improvements\":[],\"_error\":true}"
+        }
+      ]
+    },
+    "Resume Analyzer": {
+      "finalUrl": "http://localhost:5173/resume-analyzer",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nResume Analyzer\n\nUpload your resume for AI-powered career insights\n\n06_ml_project_heavy.pdf\n\nAnalyzed successfully\n\nReplace\n\n82/100\n\nResume Score\n\n15 skills\n\nSkills Found\n\nYes\n\nATS Ready\n\nDetected Skills\ndeep learning\ndocker\nfastapi\ngit\nhugging face\nlangchain\nmachine learning\nnlp\nnumpy\npandas\npostgresql\npython\npytorch\nsql\ntensorflow\nAnalyse My Career Profile\nBULLET REWRITER\nImprove Resume with AI",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 8,
+      "inputs": 2,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/resumes/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"file_name\":\"06_ml_project_heavy.pdf\",\"file_url\":\"https://rlbkraahgpkcrrgsupeu.supabase.co/storage/v1/object/sign/resumes/2/fe813688-359b-4cff-b163-521d2425a698_06_ml_project_heavy.pdf?token=eyJraWQiOiJiMGE1OTg2OS00MTZhLTQ5MDMtYTdmYS1hOWU2MzNiZTIzMGIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJyZXN1bWVzLzIvZmU4MTM2ODgtMzU5Yi00Y2ZmLWIxNjMtNTIxZDI0MjVhNjk4XzA2X21sX3Byb2plY3RfaGVhdnkucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk1NTg0MiwiZXhwIjoxNzk1OTU5NDQyfQ.YhhrsxFk_wNzkv6-y1pXxunIhzh52mQ2VSJzgUwbEGQ\",\"file_size\":3524,\"file_type\":\"pdf\",\"uploaded_at\":\"2026-03-10T16:41:45.142280+05:30\"}"
+        },
+        {
+          "url": "API/api/resume/d59d2920-11fe-4be2-9b5c-cfd7034f760a/analysis",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"id\":74,\"resume_id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"ats_score\":82,\"extracted_skills\":[\"deep learning\",\"docker\",\"fastapi\",\"git\",\"hugging face\",\"langchain\",\"machine learning\",\"nlp\",\"numpy\",\"pandas\",\"postgresql\",\"python\",\"pytorch\",\"sql\",\"tensorflow\"],\"missing_sections\":[],\"analysis\":{\"name\":\"Sara Khan\",\"email\":\"sara.khan.qa@example.com\",\"phone\":\"+91 90000 10006\",\"skills\":[\"deep learning\",\"docker\",\"fastapi\",\"git\",\"hugging face\",\"langchain\",\"nlp\",\"numpy\",\"pandas\",\"python\",\"pytorch\",\"sql\",\"tensorflow\"],\"education\":[\"M.Tech in Artificial Intelligence, Mumbai Institute of Technology | 2023 - 2025\",\"B.Tech in Computer Science, Western State University | 2019 - 2023\"],\"experience\":[\"taking experiments from data preparation through evaluation and deployment prototypes.\",\"Research Assistant | Applied AI Lab\",\"Aug 2023 - May 2025 | Mumbai, India\",\"(cid:127) Prepared text datasets and trained transformer-based classifiers for intent detection.\",\"(cid:127) Compared baseline and fine-tuned models using precision, recall, and macro F1.\",\"(cid:127) Exposed a FastAPI inference endpoint and packaged experiments with Docker.\"],\"projects\":[\"Support Ticket Classifier\",\"Technologies: Python, PyTo"
+        },
+        {
+          "url": "API/api/resumes/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"file_name\":\"06_ml_project_heavy.pdf\",\"file_url\":\"https://rlbkraahgpkcrrgsupeu.supabase.co/storage/v1/object/sign/resumes/2/fe813688-359b-4cff-b163-521d2425a698_06_ml_project_heavy.pdf?token=eyJraWQiOiJiMGE1OTg2OS00MTZhLTQ5MDMtYTdmYS1hOWU2MzNiZTIzMGIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJyZXN1bWVzLzIvZmU4MTM2ODgtMzU5Yi00Y2ZmLWIxNjMtNTIxZDI0MjVhNjk4XzA2X21sX3Byb2plY3RfaGVhdnkucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk1NTg0MywiZXhwIjoxNzk1OTU5NDQzfQ.L9WbJNHKKQDwNh9cKHpzmdSICIXe_va7btIrCTwbRYo\",\"file_size\":3524,\"file_type\":\"pdf\",\"uploaded_at\":\"2026-03-10T16:41:45.142280+05:30\"}"
+        },
+        {
+          "url": "API/api/resume/d59d2920-11fe-4be2-9b5c-cfd7034f760a/analysis",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"id\":74,\"resume_id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"ats_score\":82,\"extracted_skills\":[\"deep learning\",\"docker\",\"fastapi\",\"git\",\"hugging face\",\"langchain\",\"machine learning\",\"nlp\",\"numpy\",\"pandas\",\"postgresql\",\"python\",\"pytorch\",\"sql\",\"tensorflow\"],\"missing_sections\":[],\"analysis\":{\"name\":\"Sara Khan\",\"email\":\"sara.khan.qa@example.com\",\"phone\":\"+91 90000 10006\",\"skills\":[\"deep learning\",\"docker\",\"fastapi\",\"git\",\"hugging face\",\"langchain\",\"nlp\",\"numpy\",\"pandas\",\"python\",\"pytorch\",\"sql\",\"tensorflow\"],\"education\":[\"M.Tech in Artificial Intelligence, Mumbai Institute of Technology | 2023 - 2025\",\"B.Tech in Computer Science, Western State University | 2019 - 2023\"],\"experience\":[\"taking experiments from data preparation through evaluation and deployment prototypes.\",\"Research Assistant | Applied AI Lab\",\"Aug 2023 - May 2025 | Mumbai, India\",\"(cid:127) Prepared text datasets and trained transformer-based classifiers for intent detection.\",\"(cid:127) Compared baseline and fine-tuned models using precision, recall, and macro F1.\",\"(cid:127) Exposed a FastAPI inference endpoint and packaged experiments with Docker.\"],\"projects\":[\"Support Ticket Classifier\",\"Technologies: Python, PyTo"
+        }
+      ]
+    },
+    "Internships": {
+      "finalUrl": "http://localhost:5173/internships",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nInternship Opportunities\n\nAI-matched positions based on your profile\n\nRefresh\nFilters\nAll\nSoftware Engineering\nProduct\nDesign\nData Science\n\nTotal Positions\n\n750\n\nNew This Week\n\n0\n\nHigh Match\n\n13\n\nSaved\n\n2\n\nPython Developer Intern\n\nCargoFL\n\nSoftware Engineer\n100% Match\nPune Division, Maharashtra, India\nInternship\nCompetitive\n5 Apr\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nPython Development\n\nAmrata\n\nSoftware Engineer\n100% Match\nRemote\nInternship\nCompetitive\n10 Jul\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nPython Development\n\nUV Farms Private Limited\n\nSoftware Engineer\n100% Match\nNagercoil (Hybrid)\nInternship\nCompetitive\n21 Oct\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nPython Developer - Generative AI\n\nCompany\n\nSoftware Engineer\n100% Match\nIndia\nInternship\nCompetitive\n5 May\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nSoftware Engineer Intern - Cisco Women Internship Program\n\nCisco\n\nSoftware Engineer\n100% Match\nBangalore\nInternship\nCompetitive\n5 Apr\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nPython AI Engineer\n\nCompany\n\nMachine Learning\n100% Match\nIndia\nInternship\nCompetitive\n10 Jul\n\n✅\nWhy you match\n\nMachine Learning\nPython\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nArtificial Intelligence (AI)\n\nTopTrove Foundation\n\nMachine Learning\n100% Match\nRohtak\nInternship\nCompetitive\n9 Jul\n\n✅\nWhy you match\n\nMachine Learning\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nAI Engineer Internship\n\nTrawel.in\n\nMachine Learning\n100% Match\nRemote\nInternship\nCompetitive\n21 Oct\n\n✅\nWhy you match\n\nMachine Learning\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nArtificial Intelligence (AI)\n\nPrimetrade.ai\n\nMachine Learning\n100% Match\nRemote\nInternship\nCompetitive\n10 Jul\n\n✅\nWhy you match\n\nGithub\nHugging Face\nMachine Learning\nNlp\nPython\n\n⚠️\nSkills to build\n\nAll matched 🎯\nSave\n⚡ Why this matches you?\nView Skill Gap →\nArtificial Intelligence (AI)\n\nFuture Bound Tech\n\nMachine Learning\n87% Match\nAndhra Pradesh (Hybrid)\nInternship\nCompetitive\n21 Oct\n\n✅\nWhy you match\n\nDeep Learning\nMachine Learning\nNlp\nPython\n\n⚠️\nSkills to build\n\nData Structures\nSave\n⚡ Why this matches you?\nView Skill Gap →\nData Science\n\nNayePankh Foundation\n\nData Science\n82% Match\nRemote\nInternship\nCompetitive\n21 Oct\n\n✅\nWhy you match\n\nDeep Learning\nMachine Learning\nNlp\nPython\nSql\n\n⚠️\nSkills to build\n\nData Science\nSave\n⚡ Why this matches you?\nView Skill Gap →\nAI Research Internship\n\nRasyn Technologies Private Limited\n\nSoftware Engineer\n83% Match\nRemote\nInternship\nCompetitive\n2 Jul\n\n✅\nWhy you match\n\nDeep Learning\nMachine Learning\nPython\nPytorch\nTensorflow\n\n⚠️\nSkills to build\n\nComputer Vision\nSave\n⚡ Why this matches you?\nView Skill Gap →\nAI/ML, Python\n\nCompany\n\nSoftware Engineer\n75% Match\nIndia\nInternship\nCompetitive\n28 Jun\n\n✅\nWhy you match\n\nDeep Learning\nLangchain\nMachine Learning\nPython\n\n⚠️\nSkills to build\n\nData Science\nKubernetes\nSave\n⚡ Why this matches you?\nView Skill Gap →\nPython Development\n\nNayePankh Foundation\n\nSoftware Engineer\n62% Match\nRemote\nInternship\nCompetitive\n10 Jul\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nHtml\nSave\n⚡ Why this matches you?\nView Skill Gap →\nAI Engineer | Python | Agentic Frameworks | REST APIs | 2+ Years | 8 LPA | Pune\n\nCompany\n\nMachine Learning\n72% Match\nIndia\nInternship\nCompetitive\n2 Jul\n\n✅\nWhy you match\n\nLangchain\nMachine Learning\nPython\n\n⚠️\nSkills to build\n\nRest Api\nSave\n⚡ Why this matches you?\nView Skill Gap →\nPython Development\n\nBasti Ki Pathshala Foundation\n\nSoftware Engineer\n62% Match\nRemote\nInternship\nCompetitive\n9 Jul\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nData Analysis\nSave\n⚡ Why this matches you?\nView Skill Gap →\nMachine Learning\n\nDiffzene\n\nMachine Learning\n71% Match\nRemote\nInternship\nCompetitive\n21 Oct\n\n✅\nWhy you match\n\nDeep Learning\nMachine Learning\nNlp\nPython\n\n⚠️\nSkills to build\n\nData Science\nR\nSave\n⚡ Why this matches you?\nView Skill Gap →\nPython Django Developer Intern\n\nAventus Informatics\n\nSoftware Engineer\n50% Match\nThrissur, Kerala, India\nInternship\nCompetitive\n5 Apr\n\n✅\nWhy you match\n\nPython\n\n⚠️\nSkills to build\n\nDjango\nSave\n⚡ Why this matches you?\nView Skill Gap →\nMachine Learning\n\nEvoNexis\n\nMachine Learning\n71% Match\nRemote\nInternship\nCompetitive\n21 Oct\n\n✅\nWhy you match\n\nDeep Learning\nMachine Learning\nNlp\nPython\n\n⚠️\nSkills to build\n\nData Science\nR\nSave\n⚡ Why this matches you?\nView Skill Gap →\nData Science\n\nShreshtha Consultants\n\nData Science\n69% Match\nJaipur\nInternship\nCompetitive\n16 Aug\n\n✅\nWhy you match\n\nDeep Learning\nMachine Learning\nPython\nSql\n\n⚠️\nSkills to build\n\nAlgorithms\nData Science\nSave\n⚡ Why this matches you?\nView Skill Gap →",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 132,
+      "inputs": 2,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications?status=saved' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications?status=saved' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/recommendations",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"recommendations\":[{\"internship_id\":99,\"title\":\"Python Developer Intern\",\"company\":\"CargoFL\",\"location\":\"Pune Division, Maharashtra, India\",\"application_url\":\"https://in.linkedin.com/jobs/view/python-developer-intern-at-cargofl-4326582848?position=8&pageNum=10&refId=16EIMY%2Fs3dw9PUb3uAZYAg%3D%3D&trackingId=RjW%2FO%2Bg2eFCVL6hpYxjHTA%3D%3D\",\"source\":\"linkedin\",\"similarity_score\":0.4826,\"match_percentage\":100.0,\"display_score\":100.0,\"matched_skills\":[\"python\"],\"missing_skills\":[],\"match_label\":\"Excellent Match\",\"signal_breakdown\":null,\"internship_created_at\":\"2026-04-05T16:40:19.619196+05:30\",\"ranking_score\":0.9247650053116909},{\"internship_id\":519,\"title\":\"Python Development\",\"company\":\"Amrata\",\"location\":\"Remote\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-python-development-internship-at-amrata1783662362\",\"source\":\"internshala\",\"similarity_score\":0.4795,\"match_percentage\":100.0,\"display_score\":100.0,\"matched_skills\":[\"python\"],\"missing_skills\":[],\"match_label\":\"Excellent Match\",\"signal_breakdown\":null,\"internship_created_at\":\"2026-07-10T19:55:30.098294+05:30\",\"ranking_score\":0.9238575596130341},{\"internship_id\":739,\"title\":\"Python Development\",\"co"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/internships/stats",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"total_positions\":750,\"new_this_week\":0,\"high_match\":13,\"saved\":2}"
+        },
+        {
+          "url": "API/api/recommendations",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"recommendations\":[{\"internship_id\":99,\"title\":\"Python Developer Intern\",\"company\":\"CargoFL\",\"location\":\"Pune Division, Maharashtra, India\",\"application_url\":\"https://in.linkedin.com/jobs/view/python-developer-intern-at-cargofl-4326582848?position=8&pageNum=10&refId=16EIMY%2Fs3dw9PUb3uAZYAg%3D%3D&trackingId=RjW%2FO%2Bg2eFCVL6hpYxjHTA%3D%3D\",\"source\":\"linkedin\",\"similarity_score\":0.4826,\"match_percentage\":100.0,\"display_score\":100.0,\"matched_skills\":[\"python\"],\"missing_skills\":[],\"match_label\":\"Excellent Match\",\"signal_breakdown\":null,\"internship_created_at\":\"2026-04-05T16:40:19.619196+05:30\",\"ranking_score\":0.9247650053116909},{\"internship_id\":519,\"title\":\"Python Development\",\"company\":\"Amrata\",\"location\":\"Remote\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-python-development-internship-at-amrata1783662362\",\"source\":\"internshala\",\"similarity_score\":0.4795,\"match_percentage\":100.0,\"display_score\":100.0,\"matched_skills\":[\"python\"],\"missing_skills\":[],\"match_label\":\"Excellent Match\",\"signal_breakdown\":null,\"internship_created_at\":\"2026-07-10T19:55:30.098294+05:30\",\"ranking_score\":0.9238575596130341},{\"internship_id\":739,\"title\":\"Python Development\",\"co"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/internships/stats",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"total_positions\":750,\"new_this_week\":0,\"high_match\":13,\"saved\":2}"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    },
+    "Career Paths": {
+      "finalUrl": "http://localhost:5173/career-paths",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nCareer Paths\n\nExplore AI-recommended career trajectories based on your skills\n\nRecommended: Data Scientist\n\nBased on your skills and experience, this path has a 90% match\n\nSkill Match\n\n90%\n\nTimeline\n\nSenior (5+ yrs)\n\nJob Growth\n\n+18%\n\nOpen Roles\n\n12K+\n\n90% Match\nData Scientist\nSalary Range\n₹6-20 LPA\nGrowth Rate\n+18%\nOpen Positions\n12,000\n\nKey Skills\n\nPython\npandas\nNumPy\nscikit-learn\nSQL\n\n✨ Your Python, pandas skills align well with this path.\n\nView Roadmap\n85% Match\nBackend Developer\nSalary Range\n₹6-20 LPA\nGrowth Rate\n+18%\nOpen Positions\n12,000\n\nKey Skills\n\nPython\nFastAPI\nPostgreSQL\nREST\nSQL\n\n✨ Your Python, FastAPI skills align well with this path.\n\nView Roadmap\n85% Match\nMachine Learning Engineer\nSalary Range\n₹6-20 LPA\nGrowth Rate\n+18%\nOpen Positions\n12,000\n\nKey Skills\n\nPython\nTensorFlow\nPyTorch\nscikit-learn\nDocker\n\n✨ Your Python, TensorFlow skills align well with this path.\n\nView Roadmap\n45% Match\nFull Stack Developer\nSalary Range\n₹6-20 LPA\nGrowth Rate\n+18%\nOpen Positions\n12,000\n\nKey Skills\n\nJavaScript\nReact\nPython\nPostgreSQL\nREST\n\n✨ Your Python, PostgreSQL skills align well with this path.\n\nView Roadmap\n25% Match\nDevOps / Cloud Engineer\nSalary Range\n₹6-20 LPA\nGrowth Rate\n+18%\nOpen Positions\n12,000\n\nKey Skills\n\nDocker\nKubernetes\nAWS\nCI/CD\nLinux\n\n✨ Your Docker skills align well with this path.\n\nView Roadmap\nData Scientist Roadmap\n1\nFoundation\n\n0-3 months\n\nLearn programming fundamentals\nMaster Git & GitHub\nBuild 3-5 small projects\n2\nSkill Building\n\n3-6 months\n\nDeep dive into frameworks\nContribute to open source\nBuild portfolio projects\n3\nSpecialization\n\n6-12 months\n\nChoose specialization area\nWork on complex projects\nNetwork with professionals\n4\nJob Ready\n\n12+ months\n\nPolish portfolio & resume\nPractice technical interviews\nApply to positions\nReady to start your journey?\n\nGet personalized learning resources and mentorship\n\nFind Internships\nView Roadmaps →\n\n🎯 Focus next on: scikit-learn",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 12,
+      "inputs": 1,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/career/paths",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"career_paths\":[{\"path_id\":\"data_scientist\",\"title\":\"Data Scientist\",\"description\":\"Analyse data and build predictive models\",\"alignment_score\":0.9,\"match_percentage\":90.0,\"required_skills\":[\"Python\",\"pandas\",\"NumPy\",\"scikit-learn\",\"SQL\"],\"user_has\":[\"Python\",\"pandas\",\"NumPy\",\"SQL\"],\"user_missing\":[\"scikit-learn\"],\"current_level\":\"Senior\",\"timeline\":\"Senior (5+ yrs)\",\"steps\":[{\"level\":\"Entry (0-1 yr)\",\"skills_to_acquire\":[\"pandas\",\"scikit-learn\",\"Statistics\"]},{\"level\":\"Mid (2-3 yrs)\",\"skills_to_acquire\":[\"Deep Learning\",\"MLOps\",\"Spark\"]},{\"level\":\"Senior (5+ yrs)\",\"skills_to_acquire\":[\"Research\",\"Architecture\",\"Leadership\"]}],\"salary_range\":\"₹6-20 LPA\",\"growth_rate\":\"+18%\",\"open_positions\":12000,\"why_fits\":\"Your Python, pandas skills align well with this path.\",\"top_skill_to_learn\":\"scikit-learn\"},{\"path_id\":\"backend_dev\",\"title\":\"Backend Developer\",\"description\":\"Build APIs, services, and data pipelines\",\"alignment_score\":0.85,\"match_percentage\":85.0,\"required_skills\":[\"Python\",\"FastAPI\",\"PostgreSQL\",\"REST\",\"SQL\"],\"user_has\":[\"Python\",\"FastAPI\",\"PostgreSQL\",\"SQL\"],\"user_missing\":[\"REST\"],\"current_level\":\"Senior\",\"timeline\":\"Senior (5+ yrs)\",\"steps\":[{\"level\":\"Entry (0-1 yr)\",\"sk"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/career/paths",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"career_paths\":[{\"path_id\":\"data_scientist\",\"title\":\"Data Scientist\",\"description\":\"Analyse data and build predictive models\",\"alignment_score\":0.9,\"match_percentage\":90.0,\"required_skills\":[\"Python\",\"pandas\",\"NumPy\",\"scikit-learn\",\"SQL\"],\"user_has\":[\"Python\",\"pandas\",\"NumPy\",\"SQL\"],\"user_missing\":[\"scikit-learn\"],\"current_level\":\"Senior\",\"timeline\":\"Senior (5+ yrs)\",\"steps\":[{\"level\":\"Entry (0-1 yr)\",\"skills_to_acquire\":[\"pandas\",\"scikit-learn\",\"Statistics\"]},{\"level\":\"Mid (2-3 yrs)\",\"skills_to_acquire\":[\"Deep Learning\",\"MLOps\",\"Spark\"]},{\"level\":\"Senior (5+ yrs)\",\"skills_to_acquire\":[\"Research\",\"Architecture\",\"Leadership\"]}],\"salary_range\":\"₹6-20 LPA\",\"growth_rate\":\"+18%\",\"open_positions\":12000,\"why_fits\":\"Your Python, pandas skills align well with this path.\",\"top_skill_to_learn\":\"scikit-learn\"},{\"path_id\":\"backend_dev\",\"title\":\"Backend Developer\",\"description\":\"Build APIs, services, and data pipelines\",\"alignment_score\":0.85,\"match_percentage\":85.0,\"required_skills\":[\"Python\",\"FastAPI\",\"PostgreSQL\",\"REST\",\"SQL\"],\"user_has\":[\"Python\",\"FastAPI\",\"PostgreSQL\",\"SQL\"],\"user_missing\":[\"REST\"],\"current_level\":\"Senior\",\"timeline\":\"Senior (5+ yrs)\",\"steps\":[{\"level\":\"Entry (0-1 yr)\",\"sk"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    },
+    "Applications": {
+      "finalUrl": "http://localhost:5173/applications",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nApplications Tracker\n\nDrag cards between columns as your status changes\n\nAdd Application\n\nSaved\n\n0\n\nApplied\n\n0\n\nInterview\n\n0\n\nOffer\n\n0\n\nRejected\n\n0\n\nNo applications yet\n\nStart tracking internships from your AI-matched recommendations\n\nAdd First Application",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 7,
+      "inputs": 1,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    },
+    "Interview Prep": {
+      "finalUrl": "http://localhost:5173/interview-prep",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nInterview Preparation\n\nPractice with AI-powered mock interviews and questions\n\nSessions Done\n\n0\n\nBest Score\n\n—\n\nSuccess Rate\n\n0%\n\nMock Interviews\n\n11\nTechnical\n\n— questions\n\nBehavioral\n\n— questions\n\nProject Based\n\n— questions\n\nSituational\n\n— questions\n\nPractice Questions\nAll\nEasy\nMedium\nHard\nStart Mock Interview\nSelect an internship...\nVibe Coder � Queens Of Change Foundation\nJava Development � EvoNexis\nJava Development � Diffzene\nAndroid Development (Work From Home | Day/Night Shifts) � SaaSBanana Technologies\nBackend Architect � QUASYSAI\nCourse Developer (Spring Boot) � SelfCode Academy\nSoftware Development � Hope Behind Tails Foundation\nFull Stack Development � PowerPod\nVibe Coder � NayePankh Foundation\nMachine Learning � EvoNexis\nPython Development � EvoNexis\nAI Agent Development � Namekart\nArtificial Intelligence (AI) � Tripple One Solutions\nArtificial Intelligence (AI) � Bray Consultants Private Limited\nPython Development � Diffzene\nMachine Learning � Diffzene\nAI Agent Development � Amber Flux Private Limited\nData Science � NayePankh Foundation\nAI Magician � GNG Developers\nOperations Excellence � Flipspaces\nStart Mock Interview\nPast Sessions\n\nInside Sales\n\nIn Progress\n\nResume\n\nSoftware Development\n\nIn Progress\n\nResume\n\nMobile App Development\n\nIn Progress\n\nResume\nView More (8 more) ?\nAI Interview Coach\n\nVoice-based AI coaching with real-time feedback on tone, clarity and structure.\n\n?? Coming Soon",
+      "placeholders": [
+        {
+          "tag": "H3",
+          "cls": "text-3xl font-bold",
+          "text": "—",
+          "marker": "—"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "text-xs px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full",
+          "text": "?? Coming Soon",
+          "marker": "Coming soon"
+        }
+      ],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 14,
+      "inputs": 2,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/internships?limit=20",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"internships\":[{\"id\":795,\"title\":\"Vibe Coder\",\"company\":\"Queens Of Change Foundation\",\"location\":\"Remote\",\"description\":\"Work from home Unpaid 1 Month Are you a tech-savvy individual with a passion for creating innovative solutions? Join us as a Java HTML JavaScript SQL Node.js C Programming Frontend development +6 more 2 days ago Job offer post internship Part time\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-part-time-vibe-coder-internship-at-queens-of-change-foundation1792409735\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.149690+05:30\"},{\"id\":794,\"title\":\"Java Development\",\"company\":\"EvoNexis\",\"location\":\"Remote\",\"description\":\"Work from home ₹ 10,000 - 20,000 /month 3 Months Are you a skilled Java developer looking to gain hands-on experience in a fast-paced tech comp Java MySQL JSP J2EE Hibernate ORM(Java) Spring MVC 1 day ago\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-java-development-internship-at-evonexis1792476368\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.145264+05:30"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/internships?limit=20",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"internships\":[{\"id\":795,\"title\":\"Vibe Coder\",\"company\":\"Queens Of Change Foundation\",\"location\":\"Remote\",\"description\":\"Work from home Unpaid 1 Month Are you a tech-savvy individual with a passion for creating innovative solutions? Join us as a Java HTML JavaScript SQL Node.js C Programming Frontend development +6 more 2 days ago Job offer post internship Part time\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-part-time-vibe-coder-internship-at-queens-of-change-foundation1792409735\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.149690+05:30\"},{\"id\":794,\"title\":\"Java Development\",\"company\":\"EvoNexis\",\"location\":\"Remote\",\"description\":\"Work from home ₹ 10,000 - 20,000 /month 3 Months Are you a skilled Java developer looking to gain hands-on experience in a fast-paced tech comp Java MySQL JSP J2EE Hibernate ORM(Java) Spring MVC 1 day ago\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-java-development-internship-at-evonexis1792476368\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.145264+05:30"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/interview/history",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"sessions\":[{\"session_id\":\"016ae1c1-be64-40c3-9bc3-ee7436168f9d\",\"internship_title\":\"Inside Sales\",\"company\":\"Lonar Technologies Private Limited\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-08-17T09:51:49.161286\"},{\"session_id\":\"c2c8728d-a90e-4cd6-b867-98dad89e5b61\",\"internship_title\":\"Software Development\",\"company\":\"Pledge India Foundation\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-08-17T09:51:18.681944\"},{\"session_id\":\"23f51216-e033-4194-a29e-0ba2f16d2f7c\",\"internship_title\":\"Mobile App Development\",\"company\":\"Unessa Foundation\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-08-16T23:39:34.988881\"},{\"session_id\":\"d8c6a22b-a948-40c7-9417-0b9a5eef54c4\",\"internship_title\":\"Full Stack Development Internship\",\"company\":\"Nexora\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-07-09T11:11:39.416979\"},{\"session_id\":\"50524480-cfc1-4027-a296-1654495e0808\",\"internship_title\":\"Full stack Engineer - Intern\",\"company\":\"GreedyGame\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-05-05T23:38:51.3"
+        },
+        {
+          "url": "API/api/interview/history",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"sessions\":[{\"session_id\":\"016ae1c1-be64-40c3-9bc3-ee7436168f9d\",\"internship_title\":\"Inside Sales\",\"company\":\"Lonar Technologies Private Limited\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-08-17T09:51:49.161286\"},{\"session_id\":\"c2c8728d-a90e-4cd6-b867-98dad89e5b61\",\"internship_title\":\"Software Development\",\"company\":\"Pledge India Foundation\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-08-17T09:51:18.681944\"},{\"session_id\":\"23f51216-e033-4194-a29e-0ba2f16d2f7c\",\"internship_title\":\"Mobile App Development\",\"company\":\"Unessa Foundation\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-08-16T23:39:34.988881\"},{\"session_id\":\"d8c6a22b-a948-40c7-9417-0b9a5eef54c4\",\"internship_title\":\"Full Stack Development Internship\",\"company\":\"Nexora\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-07-09T11:11:39.416979\"},{\"session_id\":\"50524480-cfc1-4027-a296-1654495e0808\",\"internship_title\":\"Full stack Engineer - Intern\",\"company\":\"GreedyGame\",\"status\":\"in_progress\",\"overall_score\":null,\"readiness_level\":null,\"created_at\":\"2026-05-05T23:38:51.3"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    },
+    "Cover Letter": {
+      "finalUrl": "http://localhost:5173/cover-letter",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nCover Letter Generator\n\nAI generates a personalised letter from your resume and the job description. Edit freely, then approve when ready.\n\nGenerate New Cover Letter\nSelect Internship\nChoose an internship…\nVibe Coder — Queens Of Change Foundation\nJava Development — EvoNexis\nJava Development — Diffzene\nAndroid Development (Work From Home | Day/Night Shifts) — SaaSBanana Technologies\nBackend Architect — QUASYSAI\nCourse Developer (Spring Boot) — SelfCode Academy\nSoftware Development — Hope Behind Tails Foundation\nFull Stack Development — PowerPod\nVibe Coder — NayePankh Foundation\nMachine Learning — EvoNexis\nPython Development — EvoNexis\nAI Agent Development — Namekart\nArtificial Intelligence (AI) — Tripple One Solutions\nArtificial Intelligence (AI) — Bray Consultants Private Limited\nPython Development — Diffzene\nMachine Learning — Diffzene\nAI Agent Development — Amber Flux Private Limited\nData Science — NayePankh Foundation\nAI Magician — GNG Developers\nOperations Excellence — Flipspaces\nFinance: Business Valuation — Marcken Consulting LLP\nBusiness Analyst — ViralChilly\nCommunity Engagement — Times Internet Limited\nAI Operations & Event Management — Global Startup Summit\nAI Generalist (For Students Who Are Planning To Study Abroad) — HumbleWalking\nAI Prompt Engineer — Crazy For Success Foundation\nPerformance Marketing (Google And Meta Ads) — Get Structured Consulting Services OPC Private Limited\nAI Video Editor — Filmy Curry Private Limited\nFinance Research Analyst — Edify Equity\nMarket Research — PadosiAgent ServTech Private Limited\nPPC Campaign Specialist — PPC Ads Marketing\nDatabase Building/Management — CyberFrat\nNetwork & Desktop IT Support — Proplegit.com\nSoftware Development Engineering (Web) — IELTS Band 7\nFull Stack Development — Ikaansh Edutech Private Limited\nFront End Development — Webgenesis\nAI Creative & Performance Marketing — StratCrowd\nDigital Marketing — Grow Tactics\nDesign & Communication — EC-Council\nTech Operations - (Only For Students Planning To Study Abroad) — HumbleWalking\nAI Prompt Engineering — InAmigos Foundation\nFull Stack Development — Basti Ki Pathshala Foundation\nWeb Development — Gateway Software Solutions\nWordPress & Website Management Intern — CyberFrat\nWeb Development — Savitra Creation\nBackend Web Development – Night Shift (US Live Projects) — Kweesha\nAdministration — Pixels Density\nDigital Marketing — SOLUSI NEXT STEP TALENTS PRIVATE LIMITED\nPython Development — Pledge India Foundation\nCyber Security — Queens Of Change Foundation\nGenerate Cover Letter\nPast Drafts\n3 saved",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 7,
+      "inputs": 2,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/internships?limit=50",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"internships\":[{\"id\":795,\"title\":\"Vibe Coder\",\"company\":\"Queens Of Change Foundation\",\"location\":\"Remote\",\"description\":\"Work from home Unpaid 1 Month Are you a tech-savvy individual with a passion for creating innovative solutions? Join us as a Java HTML JavaScript SQL Node.js C Programming Frontend development +6 more 2 days ago Job offer post internship Part time\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-part-time-vibe-coder-internship-at-queens-of-change-foundation1792409735\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.149690+05:30\"},{\"id\":794,\"title\":\"Java Development\",\"company\":\"EvoNexis\",\"location\":\"Remote\",\"description\":\"Work from home ₹ 10,000 - 20,000 /month 3 Months Are you a skilled Java developer looking to gain hands-on experience in a fast-paced tech comp Java MySQL JSP J2EE Hibernate ORM(Java) Spring MVC 1 day ago\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-java-development-internship-at-evonexis1792476368\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.145264+05:30"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/drafts",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"drafts\":[{\"id\":4,\"internship\":{\"id\":651,\"title\":\"Mobile App Development\",\"company\":\"Unessa Foundation\"},\"content\":\"[Date]\\n[Your Address]\\n[City, State, Zip]\\n[Email Address]\\n[Phone Number]\\n\\nJohn Peter\\n[Email Address]\\n[Phone Number]\\n\\n[Employer's Name]\\n[Employer's Title], Unessa Foundation\\n[Foundation's Address]\\n[City, State, Zip]\\n\\nDear [Employer's Name],\\n\\nAs I explore the innovative work being done by Unessa Foundation to drive positive change, I am drawn to the Mobile App Development role that has resonated with my passion for developing high-quality Android applications. With a solid foundation in Java and Kotlin, I am confident in my ability to leverage these skills to create seamless and engaging user experiences for your foundation's mobile initiatives.\\n\\nThroughout my career, I have had the opportunity to contribute to various projects that highlight my expertise in Android App Development. One notable project involved designing and implementing a feature-rich mobile application using Java and Android SDK, resulting in a significant boost in user engagement and retention. In another project, I utilized Kotlin to streamline the backend logic of a mobile applic"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/internships?limit=50",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"internships\":[{\"id\":795,\"title\":\"Vibe Coder\",\"company\":\"Queens Of Change Foundation\",\"location\":\"Remote\",\"description\":\"Work from home Unpaid 1 Month Are you a tech-savvy individual with a passion for creating innovative solutions? Join us as a Java HTML JavaScript SQL Node.js C Programming Frontend development +6 more 2 days ago Job offer post internship Part time\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-part-time-vibe-coder-internship-at-queens-of-change-foundation1792409735\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.149690+05:30\"},{\"id\":794,\"title\":\"Java Development\",\"company\":\"EvoNexis\",\"location\":\"Remote\",\"description\":\"Work from home ₹ 10,000 - 20,000 /month 3 Months Are you a skilled Java developer looking to gain hands-on experience in a fast-paced tech comp Java MySQL JSP J2EE Hibernate ORM(Java) Spring MVC 1 day ago\",\"application_url\":\"https://internshala.com/internship/detail/work-from-home-java-development-internship-at-evonexis1792476368\",\"source\":\"internshala\",\"posted_date\":null,\"salary_range\":null,\"is_active\":true,\"created_at\":\"2026-10-21T23:17:00.145264+05:30"
+        },
+        {
+          "url": "API/api/drafts",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"drafts\":[{\"id\":4,\"internship\":{\"id\":651,\"title\":\"Mobile App Development\",\"company\":\"Unessa Foundation\"},\"content\":\"[Date]\\n[Your Address]\\n[City, State, Zip]\\n[Email Address]\\n[Phone Number]\\n\\nJohn Peter\\n[Email Address]\\n[Phone Number]\\n\\n[Employer's Name]\\n[Employer's Title], Unessa Foundation\\n[Foundation's Address]\\n[City, State, Zip]\\n\\nDear [Employer's Name],\\n\\nAs I explore the innovative work being done by Unessa Foundation to drive positive change, I am drawn to the Mobile App Development role that has resonated with my passion for developing high-quality Android applications. With a solid foundation in Java and Kotlin, I am confident in my ability to leverage these skills to create seamless and engaging user experiences for your foundation's mobile initiatives.\\n\\nThroughout my career, I have had the opportunity to contribute to various projects that highlight my expertise in Android App Development. One notable project involved designing and implementing a feature-rich mobile application using Java and Android SDK, resulting in a significant boost in user engagement and retention. In another project, I utilized Kotlin to streamline the backend logic of a mobile applic"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    },
+    "LinkedIn Analyzer": {
+      "finalUrl": "http://localhost:5173/linkedin-analyzer",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nLinkedIn Profile Analyzer\n\nOptimize your LinkedIn presence with AI insights\n\nAnalyze Your LinkedIn Profile\n\nCopy your LinkedIn profile content and paste it below for AI-powered analysis\n\n1\n\nOpen your LinkedIn profile in browser\n\n2\n\nSelect all text (Ctrl+A) and copy (Ctrl+C)\n\n3\n\nPaste below and click Analyze\n\nAnalyze Profile",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 6,
+      "inputs": 2,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    },
+    "Resume Builder": {
+      "finalUrl": "http://localhost:5173/resume-builder",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nResume Builder\n\nCreate ATS-friendly resumes with AI assistance\n\nPreview\nExport PDF\nResume Sections\n👤\nPersonal Info\npending\n💼\nExperience\npending\n🎓\nEducation\npending\n⚡\nSkills\npending\n🚀\nProjects\npending\n🏆\nCertifications\npending\nAdd Section\n(soon)\nAI Assistant\n\nLet AI enhance your content\n\nStart AI Builder\nChoose Template\n🎨\n\nModern\n\n💼\n\nProfessional\n\nsoon\n✨\n\nCreative\n\nsoon\n📄\n\nMinimal\n\nsoon\nResume Preview\nYour Name\n\nYour Title\n\nyour@email.com\n•\n+1 (555) 000-0000\nProfessional Summary\n\nStart the AI Resume Builder to generate your personalized resume...\n\nExport PDF\nExport Word\nPreview",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 14,
+      "inputs": 1,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        },
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    },
+    "Settings": {
+      "finalUrl": "http://localhost:5173/settings",
+      "redirected": false,
+      "pageText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nSettings\nProfile\nNotifications\nRecommendation Alerts\nAppearance\nAccount\nLogout\nSettings\nJohn Peter\nJP\nSettings\n\nManage your account preferences and notification settings\n\nProfile\n\nUpdate your personal information\n\nFull Name\nEmail Address\nSave Changes",
+      "placeholders": [],
+      "skeletons": [],
+      "errors": [],
+      "buttons": 13,
+      "inputs": 3,
+      "links": 8,
+      "topbar": {
+        "found": false
+      },
+      "console": [
+        {
+          "type": "pageerror",
+          "text": "Error: useTheme must be used within a ThemeProvider"
+        },
+        {
+          "type": "error",
+          "text": "Error handled by React Router default ErrorBoundary: Error: useTheme must be used within a ThemeProvider\n    at useTheme (http://localhost:5173/src/app/contexts/ThemeContext.tsx:85:11)\n    at Settings (http://localhost:5173/src/app/pages/Settings.tsx:31:31)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:11596:26)\n    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:14974:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:15962:22)\n    at be"
+        },
+        {
+          "type": "pageerror",
+          "text": "Error: useTheme must be used within a ThemeProvider"
+        },
+        {
+          "type": "error",
+          "text": "Error handled by React Router default ErrorBoundary: Error: useTheme must be used within a ThemeProvider\n    at useTheme (http://localhost:5173/src/app/contexts/ThemeContext.tsx:85:11)\n    at Settings (http://localhost:5173/src/app/pages/Settings.tsx:31:31)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:11596:26)\n    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:14974:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:15962:22)\n    at be"
+        },
+        {
+          "type": "error",
+          "text": "The above error occurred in the <Settings> component:\n\n    at Settings (http://localhost:5173/src/app/pages/Settings.tsx:31:31)\n    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router.js?v=1d2e16a6:6299:26)\n    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router.js?v=1d2e16a6:7080:26)\n    at main\n    at div\n    at div\n    at MainLayout (http://localhost:5173/src/app/components/MainLayout.tsx:26:20)\n    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router.js?v=1d2e16a6:6299:26)\n    at RenderErrorBoundary (http://localhost:5173/n"
+        },
+        {
+          "type": "error",
+          "text": "React Router caught the following error during render Error: useTheme must be used within a ThemeProvider\n    at useTheme (http://localhost:5173/src/app/contexts/ThemeContext.tsx:85:11)\n    at Settings (http://localhost:5173/src/app/pages/Settings.tsx:31:31)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:11596:26)\n    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:14974:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-YQ5BCTVV.js?v=1d2e16a6:15962:22)\n    at b"
+        }
+      ],
+      "network": [
+        {
+          "url": "API/api/notifications",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+        },
+        {
+          "url": "API/api/auth/me",
+          "method": "GET",
+          "status": 200,
+          "type": "xhr",
+          "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+        }
+      ]
+    }
+  },
+  "topbar": {
+    "search": {
+      "worked": true,
+      "bodyText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nJohn Peter\nJP\nWelcome back, John! 👋\n\nHere's what's happening with your career journey\n\nApplications Sent\n\n0\n\nfrom last month\n\nInterviews Scheduled\n\n0\n\nfrom last month\n\nOffers Received\n\n0\n\nfrom last month\n\nResponse Rate\n\n0%\n\nfrom last month\n\nApplication Trends\n\nApplication data is unavailable right now.\n\nApplication Status\nApplied\nInterview\nOffer\nRejected\nResume Skills\n\nNot enough data yet. Analyze a resume to see your skills.\n\nRecent Activity\n\nNo recent activity yet.\n\nQuick Actions\nAnalyze Resume\nFind Internships\nPractice Interview"
+    },
+    "notifications": {
+      "worked": true,
+      "bodyText": "CareerAI\nDashboard\nResume Analyzer\nInternships\nCareer Paths\nApplications\nInterview Prep\nCover Letter\nLinkedIn Analyzer\nJP\n\nJohn Peter\n\nunclejohnn34@gmail.com\n\n12\nNotifications\nMark all read\n\nNew Match: Artificial Intelligence (AI) at WhyMinds Global\n\nStrong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\n\n1d ago\n\nNew Match: Machine Learning at EvoNexis\n\nStrong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\n\n1d ago\n\nNew Match: Machine Learning at Diffzene\n\nStrong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\n\n1d ago\n\nNew Match: AI Engineer | Python | Agentic Frameworks | REST APIs | 2+ Years | 8 LPA | Pune at Company\n\nStrong match (72%) — AI Engineer | Python | Agentic Frameworks | REST APIs | 2+ Years | 8 LPA | Pune at Company looks like a great fit for your profile. Matched skills: langchain, machine learning, python. Check it out on the Internships page.\n\n1d ago\n\nNew Match: AI/ML, Python at Company\n\nStrong match (75%) — AI/ML, Python at Company looks like a great fit for your profile. Matched skills: deep learning, langchain, machine learning, python. Check it out on the Internships page.\n\n1d ago\n\nNew Match: AI Research Internship at Rasyn Technologies Private Limited\n\nExcellent match (83%) — AI Research Internship at Rasyn Technologies Private Limited looks like a great fit for your profile. Matched skills: deep learning, machine learning, python, pytorch. Check it out on the Internships page.\n\n1d ago\n\nNew Match: Data Science at NayePankh Foundation\n\nExcellent match (82%) — Data Science at NayePankh Foundation looks like a great fit for your prof"
+    },
+    "profileMenu": {
+      "worked": false,
+      "reason": "profile button not found"
+    },
+    "console": [
+      {
+        "type": "error",
+        "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_FAILED"
+      },
+      {
+        "type": "error",
+        "text": "Access to XMLHttpRequest at 'http://localhost:8000/api/applications' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_FAILED"
+      }
+    ],
+    "network": [
+      {
+        "url": "API/api/notifications",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+      },
+      {
+        "url": "API/api/auth/me",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+      },
+      {
+        "url": "API/api/notifications",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"notifications\":[{\"id\":123,\"type\":\"job_alert:734\",\"title\":\"New Match: Artificial Intelligence (AI) at WhyMinds Global\",\"message\":\"Strong match (71%) — Artificial Intelligence (AI) at WhyMinds Global looks like a great fit for your profile. Matched skills: deep learning, machine learning, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.579506\",\"expires_at\":\"2026-12-28T11:46:03.579327\"},{\"id\":122,\"type\":\"job_alert:786\",\"title\":\"New Match: Machine Learning at EvoNexis\",\"message\":\"Strong match (71%) — Machine Learning at EvoNexis looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.578042\",\"expires_at\":\"2026-12-28T11:46:03.578328\"},{\"id\":121,\"type\":\"job_alert:780\",\"title\":\"New Match: Machine Learning at Diffzene\",\"message\":\"Strong match (71%) — Machine Learning at Diffzene looks like a great fit for your profile. Matched skills: deep learning, machine learning, nlp, python. Check it out on the Internships page.\",\"is_read\":false,\"created_at\":\"2026-11-28T17:16:03.576580\",\"expires_at\":\"2026-12-28T11:46:"
+      },
+      {
+        "url": "API/api/auth/me",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"user_id\":2,\"email\":\"unclejohnn34@gmail.com\",\"name\":\"John Peter\"}"
+      },
+      {
+        "url": "API/api/resumes/me",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"file_name\":\"06_ml_project_heavy.pdf\",\"file_url\":\"https://rlbkraahgpkcrrgsupeu.supabase.co/storage/v1/object/sign/resumes/2/fe813688-359b-4cff-b163-521d2425a698_06_ml_project_heavy.pdf?token=eyJraWQiOiJiMGE1OTg2OS00MTZhLTQ5MDMtYTdmYS1hOWU2MzNiZTIzMGIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJyZXN1bWVzLzIvZmU4MTM2ODgtMzU5Yi00Y2ZmLWIxNjMtNTIxZDI0MjVhNjk4XzA2X21sX3Byb2plY3RfaGVhdnkucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk1NTg3MywiZXhwIjoxNzk1OTU5NDczfQ.qHfHaxeZT4iHpo9J0GPiwiGEWAuDfBDg7rMbBqCseRc\",\"file_size\":3524,\"file_type\":\"pdf\",\"uploaded_at\":\"2026-03-10T16:41:45.142280+05:30\"}"
+      },
+      {
+        "url": "API/api/resume/career-analysis",
+        "method": "POST",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"target_role\":\"Software Engineer\",\"confidence\":0,\"reasoning\":\"Unable to analyse resume at this time.\",\"match_score\":0,\"level\":\"Fresher\",\"role_analysis\":\"\",\"readiness_score\":0,\"readiness_summary\":\"\",\"present_skills\":[],\"missing_skills\":[],\"missing_skills_detailed\":[],\"missing_experience\":[],\"recommended_projects\":[],\"action_plan\":[],\"career_guidance\":\"\",\"resume_improvements\":[],\"_error\":true}"
+      },
+      {
+        "url": "API/api/resumes/me",
+        "method": "GET",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"id\":\"d59d2920-11fe-4be2-9b5c-cfd7034f760a\",\"file_name\":\"06_ml_project_heavy.pdf\",\"file_url\":\"https://rlbkraahgpkcrrgsupeu.supabase.co/storage/v1/object/sign/resumes/2/fe813688-359b-4cff-b163-521d2425a698_06_ml_project_heavy.pdf?token=eyJraWQiOiJiMGE1OTg2OS00MTZhLTQ5MDMtYTdmYS1hOWU2MzNiZTIzMGIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJyZXN1bWVzLzIvZmU4MTM2ODgtMzU5Yi00Y2ZmLWIxNjMtNTIxZDI0MjVhNjk4XzA2X21sX3Byb2plY3RfaGVhdnkucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk1NTg3NCwiZXhwIjoxNzk1OTU5NDc0fQ.XcBXvUTnI8sPtmcSomYbKz0IIIL3Jqk40OI6jJV0cRI\",\"file_size\":3524,\"file_type\":\"pdf\",\"uploaded_at\":\"2026-03-10T16:41:45.142280+05:30\"}"
+      },
+      {
+        "url": "API/api/resume/career-analysis",
+        "method": "POST",
+        "status": 200,
+        "type": "xhr",
+        "body": "{\"target_role\":\"Software Engineer\",\"confidence\":0,\"reasoning\":\"Unable to analyse resume at this time.\",\"match_score\":0,\"level\":\"Fresher\",\"role_analysis\":\"\",\"readiness_score\":0,\"readiness_summary\":\"\",\"present_skills\":[],\"missing_skills\":[],\"missing_skills_detailed\":[],\"missing_experience\":[],\"recommended_projects\":[],\"action_plan\":[],\"career_guidance\":\"\",\"resume_improvements\":[],\"_error\":true}"
+      }
+    ]
+  }
+}
