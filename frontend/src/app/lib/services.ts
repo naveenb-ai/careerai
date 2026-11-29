@@ -1,6 +1,10 @@
 import api from './api';
 
 export const resumeService = {
+  async getStatus() {
+    const res = await api.get('/resumes/status');
+    return res.data;
+  },
   async upload(file: File) {
     const form = new FormData();
     form.append('file', file);

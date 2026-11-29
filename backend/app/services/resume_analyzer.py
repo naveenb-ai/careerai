@@ -94,10 +94,25 @@ class ResumeAnalyzer:
                 "skills_only" if skill_names_used else "none_no_skills_extracted"
             )
 
-        except Exception:
+        except Exception as exc:
             # ── metric 8: exception logging ───────────────────────────────────
             # Capture the full traceback without altering existing swallow behaviour.
-            _quality["exception"] = traceback.format_exc()
+            tb_str = traceback.format_exc()
+            _quality["exception"] = tb_str
+            try:
+                err_db = SessionLocal()
+                try:
+                    err_resume = err_db.execute(
+                        select(Resume).where(Resume.id == resume_id)
+                    ).scalar_one_or_none()
+                    if err_resume:
+                        err_resume.processing_failed = True
+                        err_resume.failure_detail = str(exc) or "Unknown background processing error"
+                        err_db.commit()
+                finally:
+                    err_db.close()
+            except Exception as inner_exc:
+                logger.error("Failed to mark resume processing failure in DB: %s", inner_exc)
             raise
         finally:
             # ── metric 7: processing_duration_ms ──────────────────────────────

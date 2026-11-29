@@ -299,20 +299,52 @@ export function ResumeAnalyzer() {
       await resumeService.upload(file);
       setUploaded(true);
       setAnalyzing(true);
-      setTimeout(async () => {
+      setUploading(false);
+
+      // Poll backend /resumes/status until processing is complete
+      const pollInterval = 2000;
+      const maxAttempts = 30; // 60 seconds max
+      let attempts = 0;
+
+      const checkStatus = async () => {
         try {
-          const resume   = await resumeService.getMyResume();
-          const analysis = await resumeService.getAnalysis(resume.id);
-          setResumeData(analysis);
-        } catch { /* fallback */ }
-        setAnalyzing(false);
-        try { await api.post('/recommendations/refresh'); } catch { }
-        try { api.post('/agent/trigger', { trigger: 'resume_upload' }).catch(() => {}); } catch { }
-      }, 3000);
+          const statusRes = await resumeService.getStatus();
+          if (statusRes.status === 'complete') {
+            try {
+              const resume   = await resumeService.getMyResume();
+              const analysis = await resumeService.getAnalysis(resume.id);
+              setResumeData(analysis);
+            } catch { /* fallback */ }
+            setAnalyzing(false);
+            return;
+          }
+          if (statusRes.status === 'failed') {
+            setAnalyzing(false);
+            setUploaded(false);
+            setError(statusRes.detail || 'Resume analysis failed.');
+            return;
+          }
+          attempts++;
+          if (attempts >= maxAttempts) {
+            setAnalyzing(false);
+            setError('Analysis timed out. Please check back later.');
+            return;
+          }
+          setTimeout(checkStatus, pollInterval);
+        } catch {
+          attempts++;
+          if (attempts >= maxAttempts) {
+            setAnalyzing(false);
+            setError('Analysis failed to verify status.');
+            return;
+          }
+          setTimeout(checkStatus, pollInterval);
+        }
+      };
+
+      setTimeout(checkStatus, pollInterval);
     } catch (err: unknown) {
       setError(getApiErrorMessage(err, 'Upload failed. Please try again.'));
-      setUploading(false);
-    } finally {
       setUploading(false);
     }
   };

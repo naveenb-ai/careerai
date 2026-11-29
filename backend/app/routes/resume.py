@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.resume import Resume
+from app.models.resume_analysis import ResumeAnalysis
 from app.services.auth_service import AuthService
 from app.services.resume_analyzer import ResumeAnalyzer
 from app.services.resume_upload_service import ResumeUploadService, ALLOWED_TYPES, MAX_FILE_SIZE
@@ -114,6 +115,30 @@ def upload_resume(
         "file_type": resume.file_type,
         "uploaded_at": resume.uploaded_at,
     }
+
+
+@router.get("/status")
+def get_resume_status(
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+    db: Session = Depends(get_db),
+):
+    try:
+        user = AuthService.verify_token(db, credentials.credentials)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(exc)) from exc
+
+    resume = db.query(Resume).filter(Resume.user_id == user.id).first()
+    if not resume:
+        return {"status": "none"}
+
+    if resume.processing_failed:
+        return {"status": "failed", "detail": resume.failure_detail or "Unknown failure"}
+
+    analysis = db.query(ResumeAnalysis).filter(ResumeAnalysis.user_id == user.id).first()
+    if analysis:
+        return {"status": "complete", "resume_id": str(resume.id)}
+
+    return {"status": "processing", "resume_id": str(resume.id)}
 
 
 @router.get("/me")
