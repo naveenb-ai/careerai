@@ -45,6 +45,7 @@ logs/
 huggingface/
 *.bin
 *.safetensors
+*.dump
 
 # IDE
 .vscode/
